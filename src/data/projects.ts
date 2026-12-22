@@ -127,14 +127,14 @@ export const PROJECTS: Project[] = [
         en: 'Creative supervision, aesthetic direction, visual innovation & final quality control',
       },
     ],
-    image: '/assets/matjer-1.jpg',
+    image: '/assets/matjer-v2-1.jpg',
     imageAlt: {
       es: 'Campaña Grupo MATJER: Recuperamos tu piso sin demolerlo',
       en: 'Grupo MATJER campaign: Industrial floor restoration without demolition',
     },
     galleryImages: [
       {
-        src: '/assets/matjer-1.jpg',
+        src: '/assets/matjer-v2-1.jpg',
         alt: {
           es: 'Campaña Grupo MATJER: Recuperamos tu piso sin demolerlo',
           en: 'Grupo MATJER campaign: Industrial floor restoration without demolition',
@@ -145,7 +145,7 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        src: '/assets/matjer-2.jpg',
+        src: '/assets/matjer-v2-2.jpg',
         alt: {
           es: 'Campaña Grupo MATJER: Servicio industrial y demarcación airless',
           en: 'Grupo MATJER campaign: Industrial service and airless marking',
@@ -156,7 +156,7 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        src: '/assets/matjer-3.jpg',
+        src: '/assets/matjer-v2-3.jpg',
         alt: {
           es: 'Campaña Grupo MATJER: ¿Tenés una obra en marcha?',
           en: 'Grupo MATJER campaign: Do you have a project underway?',
@@ -204,14 +204,14 @@ export const PROJECTS: Project[] = [
         en: 'Creative supervision, visual innovation & pre-publication quality control',
       },
     ],
-    image: '/assets/ezequiel-1.jpg',
+    image: '/assets/ezequiel-1.jpg.png',
     imageAlt: {
       es: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
       en: 'Carousel cover for Ezequiel Cortés: Starting a labor claim?',
     },
     galleryImages: [
       {
-        src: '/assets/ezequiel-1.jpg',
+        src: '/assets/ezequiel-1.jpg.png',
         alt: {
           es: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
           en: 'Carousel cover for Ezequiel Cortés: Starting a labor claim?',
@@ -233,7 +233,7 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        src: '/assets/ezequiel-3.jpg',
+        src: '/assets/ezequiel-3.jpg.png',
         alt: {
           es: 'Publicación de Ezequiel Cortés: Mi consejo, tratar de conciliar',
           en: 'Post for Ezequiel Cortés: My advice, try to mediate',
