@@ -1037,8 +1037,8 @@ export const UI = {
       en: 'Have a project or remote role in mind?',
     },
     nextStepBody: {
-      es: 'Revisa mi trayectoria completa en sym.team, Qwerty y TECH4Web, habilidades en CRM / diseño / web y contacto directo.',
-      en: 'Explore my full track record across sym.team, Qwerty, and TECH4Web, CRM / design / web skills, and direct contact.',
+      es: 'Disponible para equipos remotos (operaciones digitales, CRM, IA, automatizaciones, diseño o web) y proyectos puntuales de identidad visual, campañas o desarrollo web.',
+      en: 'Available for remote teams (digital operations, CRM, AI, automation, design, or web) and select projects in brand identity, campaigns, or web development.',
     },
     nextStepCta: {
       es: 'Ver Info, Trayectoria y Contacto',
