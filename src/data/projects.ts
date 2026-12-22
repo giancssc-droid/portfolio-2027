@@ -895,12 +895,12 @@ export const EXPERIENCE: ExperienceItem[] = [
 
 export const EDUCATION = [
   {
-    period: '2003 – 2010',
+    period: '2005 – 2010',
     degree: {
       es: 'Estudios Universitarios en Informática',
       en: 'University Studies in Computer Science',
     },
-    institution: 'Universidad de Oriente (UDO Sucre)',
+    institution: 'IUT de Cumaná',
   },
 ] as const;
 
