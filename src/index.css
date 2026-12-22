@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --paper: #F3F2EE;
+    --paper-elevated: #FAF9F6;
+    --plate-bg: #EAE8E1;
+    --plate-dark: #151513;
+    --ink: #111110;
+    --ink-secondary: #474540;
+    --ink-muted: #78746C;
+    --hairline: #DFDDD6;
+    --hairline-strong: #C9C6BD;
+    --accent: #006AFF;
+    --plate-h: clamp(248px, 46dvh, 420px);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #006AFF;
+    color: #FAF9F6;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+}
+
+.font-eyebrow {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Uniform plate height across ALL cards — zero vertical stagger */
+.gallery-card-web {
+  width: min(86vw, calc(var(--plate-h) * 1.4563));
+}
+
+.gallery-card-square {
+  width: min(82vw, var(--plate-h));
+}
+
+.gallery-card-portrait {
+  width: min(76vw, calc(var(--plate-h) * 0.8));
+}
+
+.gallery-plate-frame {
+  height: var(--plate-h);
+}
+
+@media (max-width: 639px) {
+  :root {
+    --plate-h: 248px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

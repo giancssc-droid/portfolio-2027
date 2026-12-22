@@ -1,0 +1,394 @@
+import { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from 'lucide-react';
+import { PROFILE, PROJECTS, type Project, type ProjectCategory } from './data/projects';
+import { useHorizontalGallery } from './hooks/useHorizontalGallery';
+import { GalleryCard } from './components/GalleryCard';
+import { ProjectModal } from './components/ProjectModal';
+import { IndexView } from './components/IndexView';
+import { AboutView } from './components/AboutView';
+
+type ActiveView = 'obra' | 'indice' | 'sobre-mi';
+type FilterOption = 'all' | ProjectCategory;
+
+const FILTERS: { id: FilterOption; label: string }[] = [
+  { id: 'all', label: 'Todos' },
+  { id: 'web', label: 'Web' },
+  { id: 'branding', label: 'Branding' },
+  { id: 'grafico', label: 'Gráfico' },
+];
+
+export default function App() {
+  const [view, setView] = useState<ActiveView>('obra');
+  const [filter, setFilter] = useState<FilterOption>('all');
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  const filteredProjects = useMemo(() => {
+    if (filter === 'all') return PROJECTS;
+    return PROJECTS.filter((p) => p.category === filter);
+  }, [filter]);
+
+  const counts = useMemo(
+    () => ({
+      all: PROJECTS.length,
+      web: PROJECTS.filter((p) => p.category === 'web').length,
+      branding: PROJECTS.filter((p) => p.category === 'branding').length,
+      grafico: PROJECTS.filter((p) => p.category === 'grafico').length,
+    }),
+    []
+  );
+
+  const {
+    trackRef,
+    progressBarRef,
+    activeIndex,
+    isDragging,
+    canPrev,
+    canNext,
+    scrollByStep,
+    shouldSuppressClick,
+  } = useHorizontalGallery({
+    itemCount: filteredProjects.length,
+    disabled: view !== 'obra' || selectedProject !== null,
+  });
+
+  // Keyboard arrow support when viewing the gallery
+  useEffect(() => {
+    if (view !== 'obra' || selectedProject !== null) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        scrollByStep(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        scrollByStep(-1);
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [scrollByStep, selectedProject, view]);
+
+  const activeProject = filteredProjects[activeIndex] ?? filteredProjects[0];
+
+  const handleCardSelect = (project: Project) => {
+    if (shouldSuppressClick()) return;
+    setSelectedProject(project);
+  };
+
+  return (
+    <div className="min-h-[100dvh] bg-[#F3F2EE] text-[#111110] flex flex-col md:h-[100dvh] md:overflow-hidden">
+      {/* Header */}
+      <header className="sticky top-0 z-30 bg-[#F3F2EE]/95 backdrop-blur-xs border-b border-[#DFDDD6] shrink-0">
+        <div className="w-full px-5 sm:px-8 lg:px-10 h-14 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4 min-w-0">
+            <button
+              type="button"
+              onClick={() => setView('obra')}
+              className="text-[15px] font-semibold tracking-[-0.025em] text-[#111110] hover:text-[#006AFF] transition-colors whitespace-nowrap cursor-pointer"
+            >
+              {PROFILE.name}
+            </button>
+            <span className="hidden xl:inline-flex items-center gap-2 font-eyebrow text-[11px] uppercase tracking-[0.06em] text-[#78746C] pl-4 border-l border-[#DFDDD6] whitespace-nowrap">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#006AFF]" />
+              <span>{PROFILE.status}</span>
+            </span>
+          </div>
+
+          <nav aria-label="Vistas del portafolio" className="hidden md:flex items-center gap-7 text-[13px] font-medium">
+            {(
+              [
+                { id: 'obra', label: 'Obra', count: counts.all },
+                { id: 'indice', label: 'Índice' },
+                { id: 'sobre-mi', label: 'Sobre mí & Contacto' },
+              ] as const
+            ).map((item) => {
+              const active = view === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => setView(item.id)}
+                  className={`relative py-1 inline-flex items-baseline gap-1.5 transition-colors cursor-pointer ${
+                    active ? 'text-[#111110]' : 'text-[#78746C] hover:text-[#111110]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {'count' in item ? (
+                    <span className="font-eyebrow text-[10px] tabular-nums text-[#006AFF]">
+                      {String(item.count).padStart(2, '0')}
+                    </span>
+                  ) : null}
+                  {active ? (
+                    <motion.span
+                      layoutId="nav-underline"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute left-0 right-0 -bottom-[17px] h-[1.5px] bg-[#111110]"
+                    />
+                  ) : null}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <a
+              href={PROFILE.cvPath}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111110] border border-[#C9C6BD] hover:border-[#111110] hover:bg-[#FAF9F6] transition-colors whitespace-nowrap"
+            >
+              <Download className="w-3.5 h-3.5 text-[#006AFF]" aria-hidden="true" />
+              <span>CV</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setView('sobre-mi')}
+              className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#FAF9F6] bg-[#111110] hover:bg-[#006AFF] px-3.5 py-1.5 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              <span>Hablemos</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile sub-nav */}
+        <div className="md:hidden border-t border-[#DFDDD6] px-5 h-11 flex items-center justify-between gap-4 bg-[#F3F2EE]">
+          {(
+            [
+              { id: 'obra', label: `Obra (${counts.all})` },
+              { id: 'indice', label: 'Índice' },
+              { id: 'sobre-mi', label: 'Sobre mí' },
+            ] as const
+          ).map((item) => {
+            const active = view === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setView(item.id)}
+                className={`text-xs font-medium py-2 relative cursor-pointer ${
+                  active ? 'text-[#111110]' : 'text-[#78746C]'
+                }`}
+              >
+                {item.label}
+                {active ? (
+                  <motion.span
+                    layoutId="mobile-nav-underline"
+                    className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#111110]"
+                  />
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main id="contenido-principal" className="flex-1 flex flex-col min-h-0">
+        <AnimatePresence mode="wait">
+          {view === 'obra' ? (
+            <motion.div
+              key="view-obra"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="flex-1 flex flex-col min-h-0"
+            >
+              {/* Intro + Filter Tabs */}
+              <section className="px-5 sm:px-8 lg:px-10 pt-5 sm:pt-6 pb-2 sm:pb-3 flex flex-col lg:flex-row lg:items-end justify-between gap-4 shrink-0">
+                <h1 className="text-[1.2rem] sm:text-[1.4rem] lg:text-[1.55rem] font-medium tracking-[-0.025em] leading-[1.28] text-[#111110] max-w-[46ch] text-balance">
+                  {PROFILE.headlineLead}{' '}
+                  <span className="font-editorial italic font-normal text-[#474540]">
+                    {PROFILE.headlineEditorial}
+                  </span>
+                </h1>
+
+                <div
+                  className="flex flex-wrap items-center gap-5 shrink-0 font-eyebrow text-[11px] uppercase tracking-[0.07em]"
+                  role="tablist"
+                  aria-label="Filtrar proyectos"
+                >
+                  {FILTERS.map((f) => {
+                    const selected = filter === f.id;
+                    return (
+                      <button
+                        key={f.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        onClick={() => setFilter(f.id)}
+                        className={`relative pb-1.5 inline-flex items-baseline gap-1.5 transition-colors cursor-pointer ${
+                          selected ? 'text-[#111110]' : 'text-[#78746C] hover:text-[#111110]'
+                        }`}
+                      >
+                        <span>{f.label}</span>
+                        <span
+                          className={`tabular-nums ${
+                            selected ? 'text-[#006AFF]' : 'text-[#78746C]'
+                          }`}
+                        >
+                          {String(counts[f.id]).padStart(2, '0')}
+                        </span>
+                        {selected ? (
+                          <motion.span
+                            layoutId="filter-underline"
+                            transition={{ type: 'spring', stiffness: 450, damping: 35 }}
+                            className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#111110]"
+                          />
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* Uniform-Height Horizontal Gallery Row */}
+              <div
+                ref={trackRef}
+                className={`flex-1 flex items-center overflow-x-auto no-scrollbar snap-x snap-mandatory md:snap-none scroll-pl-5 sm:scroll-pl-8 px-5 sm:px-8 lg:px-10 py-5 sm:py-6 gap-6 sm:gap-9 lg:gap-12 select-none ${
+                  isDragging ? 'md:cursor-grabbing' : 'md:cursor-grab'
+                }`}
+              >
+                <AnimatePresence mode="popLayout">
+                  {filteredProjects.map((project, idx) => (
+                    <GalleryCard
+                      key={project.id}
+                      project={project}
+                      displayIndex={idx}
+                      isActive={idx === activeIndex}
+                      onSelect={handleCardSelect}
+                    />
+                  ))}
+                </AnimatePresence>
+
+                {/* End-of-row editorial CTA card */}
+                <aside className="snap-center shrink-0 w-[78vw] sm:w-[330px] md:w-[350px] pr-6 sm:pr-10 pl-2 sm:pl-4 flex flex-col justify-center border-l border-[#DFDDD6] self-center gallery-plate-frame">
+                  <div className="space-y-4 pl-6">
+                    <p className="font-eyebrow text-[11px] uppercase tracking-[0.08em] text-[#006AFF]">
+                      {String(filteredProjects.length + 1).padStart(2, '0')} / SIGUIENTE PASO
+                    </p>
+                    <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] leading-[1.15] text-[#111110]">
+                      ¿Tienes un proyecto en mente?
+                    </h2>
+                    <p className="text-sm text-[#474540] leading-relaxed">
+                      Revisa mi experiencia en TECH4Web y trabajos freelance, o descarga mi CV en
+                      PDF.
+                    </p>
+                    <div className="pt-2 flex flex-col gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setView('sobre-mi')}
+                        className="inline-flex items-center justify-between px-4 py-2.5 text-xs font-medium text-[#FAF9F6] bg-[#111110] hover:bg-[#006AFF] transition-colors cursor-pointer"
+                      >
+                        <span>Ver Sobre mí y Contacto</span>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                      <a
+                        href={PROFILE.cvPath}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-between px-4 py-2.5 text-xs font-medium text-[#111110] bg-[#FAF9F6] border border-[#C9C6BD] hover:border-[#111110] transition-colors"
+                      >
+                        <span>Descargar CV (PDF)</span>
+                        <Download className="w-4 h-4 text-[#006AFF]" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+
+              {/* Bottom Gallery Dock */}
+              <footer className="border-t border-[#DFDDD6] bg-[#F3F2EE] px-5 sm:px-8 lg:px-10 h-12 flex items-center justify-between gap-4 shrink-0">
+                <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+                  <span className="font-eyebrow text-[11px] tabular-nums text-[#111110]">
+                    {String(activeIndex + 1).padStart(2, '0')}{' '}
+                    <span className="text-[#78746C]">
+                      / {String(filteredProjects.length).padStart(2, '0')}
+                    </span>
+                  </span>
+
+                  <div className="w-20 sm:w-32 h-[1.5px] bg-[#DFDDD6] relative overflow-hidden">
+                    <div
+                      ref={progressBarRef}
+                      className="absolute inset-0 bg-[#111110] origin-left will-change-transform"
+                      style={{
+                        transform: `scaleX(${(1 / Math.max(1, filteredProjects.length)).toFixed(4)})`,
+                      }}
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      disabled={!canPrev}
+                      onClick={() => scrollByStep(-1)}
+                      aria-label="Proyecto anterior"
+                      className="inline-flex items-center justify-center w-7 h-7 text-[#111110] hover:text-[#006AFF] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!canNext}
+                      onClick={() => scrollByStep(1)}
+                      aria-label="Proyecto siguiente"
+                      className="inline-flex items-center justify-center w-7 h-7 text-[#111110] hover:text-[#006AFF] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                    >
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                {activeProject ? (
+                  <div className="hidden md:flex items-center gap-2 min-w-0 font-eyebrow text-[11px] text-[#78746C] truncate">
+                    <span className="text-[#111110] font-medium truncate">
+                      {activeProject.title}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="truncate">{activeProject.location}</span>
+                  </div>
+                ) : null}
+
+                <div className="flex items-center gap-4 font-eyebrow text-[11px] text-[#78746C] shrink-0">
+                  <span className="hidden sm:inline">Rueda o arrastra →</span>
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="text-[#111110] hover:text-[#006AFF] transition-colors hidden lg:inline"
+                  >
+                    {PROFILE.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setView('indice')}
+                    className="sm:hidden text-[#111110] underline underline-offset-4 cursor-pointer"
+                  >
+                    Ver índice
+                  </button>
+                </div>
+              </footer>
+            </motion.div>
+          ) : view === 'indice' ? (
+            <IndexView
+              key="view-indice"
+              projects={PROJECTS}
+              onSelect={(project) => setSelectedProject(project)}
+            />
+          ) : (
+            <AboutView key="view-sobre-mi" />
+          )}
+        </AnimatePresence>
+      </main>
+
+      {/* Project Detail Modal */}
+      <ProjectModal
+        project={selectedProject}
+        projects={view === 'obra' ? filteredProjects : PROJECTS}
+        onClose={() => setSelectedProject(null)}
+        onNavigate={(next) => setSelectedProject(next)}
+      />
+    </div>
+  );
+}

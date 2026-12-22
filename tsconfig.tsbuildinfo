@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/aboutview.tsx","./src/components/gallerycard.tsx","./src/components/indexview.tsx","./src/components/projectmodal.tsx","./src/data/projects.ts","./src/hooks/usehorizontalgallery.ts"],"version":"5.9.3"}
