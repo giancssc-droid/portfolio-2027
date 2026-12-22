@@ -132,15 +132,16 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            <a
-              href={PROFILE.cvPath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111110] border border-[#C9C6BD] hover:border-[#111110] hover:bg-[#FAF9F6] transition-colors whitespace-nowrap"
+            <button
+              type="button"
+              disabled
+              title="CV en actualización — próximamente"
+              aria-label="CV en actualización — próximamente"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#78746C] border border-[#DFDDD6] bg-[#EAE8E1]/50 opacity-65 cursor-not-allowed whitespace-nowrap"
             >
-              <Download className="w-3.5 h-3.5 text-[#006AFF]" aria-hidden="true" />
+              <Download className="w-3.5 h-3.5 text-[#78746C]" aria-hidden="true" />
               <span>CV</span>
-            </a>
+            </button>
 
             <button
               type="button"
@@ -274,8 +275,8 @@ export default function App() {
                       ¿Tienes un proyecto en mente?
                     </h2>
                     <p className="text-sm text-[#474540] leading-relaxed">
-                      Revisa mi experiencia en TECH4Web y trabajos freelance, o descarga mi CV en
-                      PDF.
+                      Revisa mi experiencia en TECH4Web y trabajos freelance, o escríbeme directo
+                      por correo.
                     </p>
                     <div className="pt-2 flex flex-col gap-2.5">
                       <button
@@ -286,15 +287,15 @@ export default function App() {
                         <span>Ver Sobre mí y Contacto</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </button>
-                      <a
-                        href={PROFILE.cvPath}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-between px-4 py-2.5 text-xs font-medium text-[#111110] bg-[#FAF9F6] border border-[#C9C6BD] hover:border-[#111110] transition-colors"
+                      <button
+                        type="button"
+                        disabled
+                        title="CV en actualización — próximamente"
+                        className="inline-flex items-center justify-between px-4 py-2.5 text-xs font-medium text-[#78746C] bg-[#EAE8E1]/50 border border-[#DFDDD6] opacity-65 cursor-not-allowed"
                       >
-                        <span>Descargar CV (PDF)</span>
-                        <Download className="w-4 h-4 text-[#006AFF]" aria-hidden="true" />
-                      </a>
+                        <span>CV — Próximamente</span>
+                        <Download className="w-4 h-4 text-[#78746C]" aria-hidden="true" />
+                      </button>
                     </div>
                   </div>
                 </aside>

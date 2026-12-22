@@ -76,15 +76,15 @@ export function AboutView() {
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
 
-            <a
-              href={PROFILE.cvPath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#111110] bg-[#FAF9F6] border border-[#C9C6BD] hover:border-[#111110] transition-colors"
+            <button
+              type="button"
+              disabled
+              title="CV en actualización — próximamente"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#78746C] bg-[#EAE8E1]/50 border border-[#DFDDD6] opacity-65 cursor-not-allowed"
             >
-              <Download className="w-3.5 h-3.5 text-[#006AFF]" aria-hidden="true" />
-              <span>Descargar CV (PDF)</span>
-            </a>
+              <Download className="w-3.5 h-3.5 text-[#78746C]" aria-hidden="true" />
+              <span>CV — Próximamente</span>
+            </button>
           </div>
         </div>
 
