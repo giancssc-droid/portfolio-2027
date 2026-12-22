@@ -12,6 +12,12 @@ export function t(value: Localized, lang: Lang): string {
 export type ProjectCategory = 'web' | 'branding' | 'grafico';
 export type PlateFormat = 'web' | 'square' | 'portrait';
 
+export interface ProjectGalleryImage {
+  src: string;
+  alt: Localized;
+  caption?: Localized;
+}
+
 export interface Project {
   id: string;
   index: string;
@@ -26,6 +32,7 @@ export interface Project {
   deliverables: Localized[];
   image: string;
   imageAlt: Localized;
+  galleryImages?: ProjectGalleryImage[];
   format: PlateFormat;
   imagePresentation: 'cover-top' | 'cover-center' | 'contain-light' | 'contain-dark';
   externalUrl?: string;
@@ -125,6 +132,41 @@ export const PROJECTS: Project[] = [
       es: 'Campaña Grupo MATJER: Protegé tus estructuras de la corrosión',
       en: 'Grupo MATJER campaign: Protect your structures from corrosion',
     },
+    galleryImages: [
+      {
+        src: '/assets/matjer-1.jpg',
+        alt: {
+          es: 'Campaña Grupo MATJER: Protegé tus estructuras de la corrosión',
+          en: 'Grupo MATJER campaign: Protect your structures from corrosion',
+        },
+        caption: {
+          es: 'Protección anticorrosiva — tanques, cañerías y estructuras metálicas',
+          en: 'Anti-corrosion protection — tanks, pipelines & metal structures',
+        },
+      },
+      {
+        src: '/assets/matjer-2.jpg',
+        alt: {
+          es: 'Campaña Grupo MATJER: Pintura civil y arquitectónica',
+          en: 'Grupo MATJER campaign: Civil and architectural painting',
+        },
+        caption: {
+          es: 'Pintura civil y arquitectónica para edificios e instituciones',
+          en: 'Civil and architectural painting for buildings and institutions',
+        },
+      },
+      {
+        src: '/assets/matjer-3.jpg',
+        alt: {
+          es: 'Campaña Grupo MATJER: Servicio industrial y demarcación airless',
+          en: 'Grupo MATJER campaign: Industrial service and airless marking',
+        },
+        caption: {
+          es: 'Servicio industrial — demarcación de plantas y playas con tecnología airless',
+          en: 'Industrial service — plant and floor markings with airless tech',
+        },
+      },
+    ],
     format: 'portrait',
     imagePresentation: 'cover-center',
   },
@@ -167,12 +209,124 @@ export const PROJECTS: Project[] = [
       es: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
       en: 'Carousel cover for Ezequiel Cortés: Starting a labor claim?',
     },
+    galleryImages: [
+      {
+        src: '/assets/ezequiel-1.jpg',
+        alt: {
+          es: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
+          en: 'Carousel cover for Ezequiel Cortés: Starting a labor claim?',
+        },
+        caption: {
+          es: 'Portada de carrusel educativo — reclamo laboral y telegrama',
+          en: 'Educational carousel cover — labor claim & formal notice',
+        },
+      },
+      {
+        src: '/assets/ezequiel-2.jpg',
+        alt: {
+          es: 'Pieza editorial con retrato de Ezequiel Cortés: Cada caso tiene su camino',
+          en: 'Editorial portrait piece for Ezequiel Cortés: Every case has its path',
+        },
+        caption: {
+          es: 'Retrato editorial y consulta directa por trabajo no registrado',
+          en: 'Editorial portrait and consultation CTA for unregistered work',
+        },
+      },
+      {
+        src: '/assets/ezequiel-3.jpg',
+        alt: {
+          es: 'Publicación de Ezequiel Cortés: Mi consejo, tratar de conciliar',
+          en: 'Post for Ezequiel Cortés: My advice, try to mediate',
+        },
+        caption: {
+          es: 'Línea de autoridad profesional — estrategia de conciliación',
+          en: 'Professional authority series — negotiation and mediation strategy',
+        },
+      },
+    ],
     format: 'portrait',
     imagePresentation: 'cover-center',
   },
   {
-    id: 'hotel-los-bordones',
+    id: 'pina-bistro',
     index: '04',
+    title: 'Piña Bistro',
+    client: {
+      es: 'Piña Bistro — Venezuelan Street Food',
+      en: 'Piña Bistro — Venezuelan Street Food',
+    },
+    category: 'branding',
+    categoryLabel: { es: 'Branding', en: 'Branding' },
+    location: { es: 'Buenos Aires, AR', en: 'Buenos Aires, AR' },
+    periodLabel: { es: 'Identidad & Impresos', en: 'Brand & Print' },
+    role: {
+      es: 'Identidad de Marca, Menú & Material Promocional',
+      en: 'Brand Identity, Menu & Promotional Collateral',
+    },
+    summary: {
+      es: 'Identidad gráfica vibrante para propuesta gastronómica venezolana en Caseros, Buenos Aires. Incluyó logotipo emblema, ilustración de producto, folleto promocional con cupón y diseño de menú impreso.',
+      en: 'Vibrant brand identity for a Venezuelan street-food spot in Caseros, Buenos Aires. Delivered badge logo, custom food illustration, promotional discount flyer, and print menu layout.',
+    },
+    deliverables: [
+      {
+        es: 'Logotipo emblema y sistema de color naranja, negro y blanco',
+        en: 'Badge wordmark and high-contrast orange/black brand palette',
+      },
+      {
+        es: 'Folleto promocional ilustrado con cupón de descuento',
+        en: 'Illustrated promotional flyer with in-store discount coupon',
+      },
+      {
+        es: 'Diseño editorial de menú impreso y piezas para redes',
+        en: 'Print menu layout and social media brand assets',
+      },
+    ],
+    image: '/assets/pina-flyer.png',
+    imageAlt: {
+      es: 'Folleto promocional ilustrado y logotipo de Piña Bistro en Buenos Aires',
+      en: 'Illustrated promotional flyer and logo for Piña Bistro in Buenos Aires',
+    },
+    galleryImages: [
+      {
+        src: '/assets/pina-flyer.png',
+        alt: {
+          es: 'Folleto promocional ilustrado y logotipo de Piña Bistro en Buenos Aires',
+          en: 'Illustrated promotional flyer and logo for Piña Bistro in Buenos Aires',
+        },
+        caption: {
+          es: 'Folleto promocional impreso con ilustración original y cupón',
+          en: 'Printed promotional flyer with custom illustration & coupon',
+        },
+      },
+      {
+        src: '/assets/pina-logo.jpg',
+        alt: {
+          es: 'Logotipo emblema en alta resolución de Piña Bistro',
+          en: 'High-resolution badge logo for Piña Bistro',
+        },
+        caption: {
+          es: 'Logotipo principal en versión emblema',
+          en: 'Primary badge logo mark',
+        },
+      },
+      {
+        src: '/assets/pina-menu.jpg',
+        alt: {
+          es: 'Diseño de menú impreso para Piña Bistro',
+          en: 'Print menu design for Piña Bistro',
+        },
+        caption: {
+          es: 'Diseño de carta/menú impreso para el local',
+          en: 'In-store printed menu design',
+        },
+      },
+    ],
+    format: 'web',
+    imagePresentation: 'cover-center',
+  },
+  {
+    id: 'hotel-los-bordones',
+    index: '05',
     title: 'Hotel Los Bordones',
     client: {
       es: 'Hotel Los Bordones (4 Estrellas)',
@@ -225,7 +379,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'rimale',
-    index: '05',
+    index: '06',
     title: 'RIMALE Brasil',
     client: {
       es: 'RIMALE — Componentes para Esquadrias',
@@ -278,7 +432,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'ion-fit',
-    index: '06',
+    index: '07',
     title: 'ION FIT',
     client: {
       es: 'Centro Integral de Acondicionamiento ION FIT',
@@ -320,7 +474,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'ferrecumana',
-    index: '07',
+    index: '08',
     title: 'Ferrecumaná',
     client: {
       es: 'Ferrecumaná — Ferretería & Tienda Online',
@@ -358,7 +512,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'arepas-cochiporki',
-    index: '08',
+    index: '09',
     title: 'Arepas Cochiporki',
     client: {
       es: 'Arepas Cochiporki — Gastronomía',
@@ -396,7 +550,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'german-bartender',
-    index: '09',
+    index: '10',
     title: 'Germán Bartender',
     client: {
       es: 'Germán Bartender — Marca Personal',
@@ -434,7 +588,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'dona-arepa',
-    index: '10',
+    index: '11',
     title: 'Doña Arepa',
     client: {
       es: 'Doña Arepa — Gastronomía Venezolana',
@@ -472,7 +626,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'cicco-dental',
-    index: '11',
+    index: '12',
     title: 'Cicco Dental Service',
     client: {
       es: 'Cicco Dental Service — Clínica Odontológica',
@@ -510,7 +664,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'abge',
-    index: '12',
+    index: '13',
     title: 'ABGE Brasil',
     client: {
       es: 'Associação Brasileira de Geologia de Engenharia e Ambiental',
@@ -563,7 +717,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'shopping-aloserralheiro',
-    index: '13',
+    index: '14',
     title: 'Shopping Aloserralheiro',
     client: {
       es: 'Aloserralheiro — Marketplace de Herrería y Aluminio',
@@ -708,8 +862,8 @@ export const EXPERIENCE: ExperienceItem[] = [
         en: 'Recent campaigns in Bahía Blanca, Argentina: visual systems and commercial assets for Grupo MATJER (industrial & architectural painting) and Ezequiel Cortés (labor law practice).',
       },
       {
-        es: 'Desarrollo de sitios corporativos y marcas como Sound of Muzak, ION FIT, Hotel Los Bordones, Cicco Dental Service, Ferrecumaná, Arepas Cochiporki y Empanadinsky (Chile).',
-        en: 'Websites and brand systems for Sound of Muzak, ION FIT, Hotel Los Bordones, Cicco Dental Service, Ferrecumaná, Arepas Cochiporki, and Empanadinsky (Chile).',
+        es: 'Desarrollo de sitios corporativos y marcas como Sound of Muzak, ION FIT, Hotel Los Bordones, Piña Bistro (Buenos Aires), Cicco Dental Services, Ferrecumaná, Arepas Cochiporki y Empanadinsky (Chile).',
+        en: 'Websites and brand systems for Sound of Muzak, ION FIT, Hotel Los Bordones, Piña Bistro (Buenos Aires), Cicco Dental Services, Ferrecumaná, Arepas Cochiporki, and Empanadinsky (Chile).',
       },
     ],
   },
@@ -750,9 +904,10 @@ export const EDUCATION = [
   },
 ] as const;
 
-export const SKILL_GROUPS: { id: string; title: Localized; items: Localized[] }[] = [
+export const SKILL_GROUPS: { id: string; num: string; title: Localized; items: Localized[] }[] = [
   {
     id: 'design',
+    num: '01',
     title: { es: 'Diseño Gráfico & UI', en: 'Graphic Design & UI' },
     items: [
       { es: 'Adobe Illustrator y Adobe Photoshop', en: 'Adobe Illustrator & Adobe Photoshop' },
@@ -763,16 +918,18 @@ export const SKILL_GROUPS: { id: string; title: Localized; items: Localized[] }[
   },
   {
     id: 'web',
+    num: '02',
     title: { es: 'Desarrollo Web & E-Commerce', en: 'Web Development & E-Commerce' },
     items: [
-      { es: 'React, Vite, WordPress y sitios corporativos', en: 'React, Vite, WordPress & corporate websites' },
+      { es: 'WordPress, sitios corporativos y tiendas online', en: 'WordPress, corporate sites & online stores' },
       { es: 'Catálogos B2B y plataformas multi-tienda', en: 'B2B catalogs & multi-vendor platforms' },
       { es: 'Diseño responsivo (móvil, tablet y escritorio)', en: 'Responsive layouts (mobile, tablet & desktop)' },
-      { es: 'HTML / CSS y optimización visual de conversión', en: 'HTML / CSS & conversion-focused UI polish' },
+      { es: 'React, Vite, HTML / CSS y optimización visual', en: 'React, Vite, HTML / CSS & conversion-focused UI' },
     ],
   },
   {
     id: 'ops',
+    num: '03',
     title: { es: 'CRM, Ventas Digitales & IA', en: 'CRM, Digital Sales & AI' },
     items: [
       { es: 'Infloww CRM — dominio completo', en: 'Infloww CRM — full operational mastery' },
@@ -802,8 +959,11 @@ export const LANGUAGES: { name: Localized; detail: Localized }[] = [
 ];
 
 export const ADDITIONAL_CLIENTS = [
-  'Piña Bistro (Buenos Aires)',
+  'Cicco Dental Services',
+  'Ferrecumaná',
+  'Arepas Cochiporki',
   'Empanadinsky (Chile)',
+  'Doña Arepa (Argentina)',
   'VenezuelaMedicapp',
   'Mercadito Express Cumaná',
   'Lollipop Design',
@@ -830,11 +990,25 @@ export const PROFILE = {
     es: '— 15+ años colaborando en remoto con marcas en Latinoamérica y el mundo.',
     en: '— 15+ years collaborating remotely with brands across Latin America and worldwide.',
   },
+  infoEyebrow: {
+    es: 'DISEÑO WEB · BRANDING · OPERACIONES DIGITALES',
+    en: 'WEB DESIGN · BRANDING · DIGITAL OPERATIONS',
+  },
+  infoTitleLead: {
+    es: 'Diseño web, identidad visual y operaciones digitales',
+    en: 'Web design, visual identity, and digital operations',
+  },
+  infoTitleItalic: {
+    es: 'con enfoque comercial.',
+    en: 'with a commercial focus.',
+  },
   summary: {
     es: 'Más de una década creando sitios web corporativos, tiendas online e identidades visuales para clientes en Argentina, Brasil, Chile y Venezuela, combinada con operación comercial remota diaria en inglés, copywriting de conversión, Infloww CRM e integración de herramientas de IA.',
     en: 'Over a decade building corporate websites, e-commerce stores, and brand visual systems for clients across Argentina, Brazil, Chile, and Venezuela — combined with daily remote commercial operations in English, conversion copywriting, Infloww CRM, and AI workflow tools.',
   },
   email: 'gianspinali86@gmail.com',
+  phoneDisplay: '+58 412 249 6225',
+  phoneRaw: '584122496225',
 } as const;
 
 export const UI = {
@@ -893,7 +1067,6 @@ export const UI = {
     },
   },
   about: {
-    profileEyebrow: { es: '01 / PERFIL', en: '01 / PROFILE' },
     expEyebrow: { es: '02 / TRAYECTORIA', en: '02 / EXPERIENCE' },
     expTitle: {
       es: 'Continuidad remota entre diseño, web y operación comercial',
@@ -908,24 +1081,27 @@ export const UI = {
       es: 'Otros clientes y colaboraciones',
       en: 'Additional clients & collaborations',
     },
-    skillsEyebrow: { es: '03 / HABILIDADES & IDIOMAS', en: '03 / SKILLS & LANGUAGES' },
     languagesTitle: { es: 'Idiomas', en: 'Languages' },
     languagesSub: {
       es: 'Comunicación comercial diaria en inglés escrito y documentación técnica.',
       en: 'Daily commercial operations in written English plus technical documentation.',
     },
-    contactEyebrow: { es: '04 / CONTACTO', en: '04 / CONTACT' },
-    contactTitle: { es: 'Hablemos', en: 'Let’s talk' },
+    contactEyebrow: { es: '04 / CONTACTO & DOSSIER', en: '04 / CONTACT & DOSSIER' },
     contactSub: {
-      es: 'Disponible para sumarme a equipos remotos (operaciones digitales, CRM, diseño o web) y para proyectos puntuales de identidad visual, campañas o desarrollo web.',
-      en: 'Available for remote roles (digital operations, CRM, design, or web) and select freelance engagements in brand identity, campaigns, or web development.',
+      es: 'Disponible para sumarme a equipos remotos (operaciones digitales, diseño o web) y para proyectos puntuales de identidad visual, campañas o desarrollo web.',
+      en: 'Available for remote roles (digital operations, design, or web) and select freelance engagements in brand identity, campaigns, or web development.',
     },
+    emailLabel: { es: 'Correo electrónico', en: 'Email address' },
+    phoneLabel: { es: 'Teléfono / WhatsApp', en: 'Phone / WhatsApp' },
+    locationLabel: { es: 'Ubicación y modalidad', en: 'Location & availability' },
     emailBtn: { es: 'Enviar correo', en: 'Send email' },
-    copy: { es: 'Copiar correo', en: 'Copy email' },
+    whatsappBtn: { es: 'WhatsApp', en: 'WhatsApp' },
+    copy: { es: 'Copiar', en: 'Copy' },
     copied: { es: 'Copiado', en: 'Copied' },
-    footerNote: {
-      es: '© 2026 Gian Spinali · Cumaná, Venezuela · Trabajo Remoto',
-      en: '© 2026 Gian Spinali · Cumaná, Venezuela · Remote Worldwide',
+    backToGallery: { es: '← Volver a la galería', en: '← Back to gallery' },
+    footerCredit: {
+      es: '© 2026 Gian Spinali · Qwerty · Estudio Digital',
+      en: '© 2026 Gian Spinali · Qwerty · Digital Studio',
     },
   },
 } as const;

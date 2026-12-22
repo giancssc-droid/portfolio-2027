@@ -23,7 +23,7 @@ export function IndexView({ projects, lang, onSelect }: IndexViewProps) {
     >
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-10 items-start">
         <div>
-          <div className="flex items-baseline justify-between pb-3 border-b border-[#DFDDD6] font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#78746C]">
+          <div className="flex items-baseline justify-between pb-3 border-b border-[#DFDDD6] font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#68645C]">
             <span>
               {t(UI.index.heading, lang)} ({String(projects.length).padStart(2, '0')})
             </span>
@@ -47,7 +47,7 @@ export function IndexView({ projects, lang, onSelect }: IndexViewProps) {
                     <div className="flex items-baseline gap-4 min-w-0">
                       <span
                         className={`font-eyebrow text-[11px] tabular-nums shrink-0 ${
-                          isHighlighted ? 'text-[#006AFF]' : 'text-[#78746C]'
+                          isHighlighted ? 'text-[#006AFF]' : 'text-[#68645C]'
                         }`}
                       >
                         {String(idx + 1).padStart(2, '0')}
@@ -62,7 +62,7 @@ export function IndexView({ projects, lang, onSelect }: IndexViewProps) {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-4 shrink-0 font-eyebrow text-[11px] text-[#78746C]">
+                    <div className="flex items-center gap-4 shrink-0 font-eyebrow text-[11px] text-[#68645C]">
                       <span className="hidden sm:inline uppercase tracking-[0.05em]">
                         {t(project.categoryLabel, lang)}
                       </span>
@@ -114,7 +114,7 @@ export function IndexView({ projects, lang, onSelect }: IndexViewProps) {
                 }
               />
             </div>
-            <div className="mt-3 flex items-baseline justify-between font-eyebrow text-[11px] text-[#78746C]">
+            <div className="mt-3 flex items-baseline justify-between font-eyebrow text-[11px] text-[#68645C]">
               <span className="text-[#111110] font-medium">{previewProject.title}</span>
               <span>{t(previewProject.location, lang)}</span>
             </div>

@@ -99,7 +99,7 @@ export const GalleryCard = memo(function GalleryCard({
           <div className="flex items-baseline gap-2.5 min-w-0">
             <span
               className={`font-eyebrow text-[11px] tabular-nums transition-colors shrink-0 ${
-                isActive ? 'text-[#006AFF]' : 'text-[#78746C]'
+                isActive ? 'text-[#006AFF]' : 'text-[#68645C]'
               }`}
             >
               {formattedNum}
@@ -114,7 +114,7 @@ export const GalleryCard = memo(function GalleryCard({
         </button>
 
         <div className="shrink-0 text-right">
-          <span className="font-eyebrow text-[10.5px] uppercase tracking-[0.05em] text-[#78746C] block">
+          <span className="font-eyebrow text-[10.5px] uppercase tracking-[0.05em] text-[#68645C] block">
             {t(project.periodLabel, lang)}
           </span>
           {project.externalUrl ? (
@@ -129,7 +129,7 @@ export const GalleryCard = memo(function GalleryCard({
               <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
             </a>
           ) : (
-            <span className="font-eyebrow text-[11px] text-[#78746C] block mt-0.5">
+            <span className="font-eyebrow text-[11px] text-[#68645C] block mt-0.5">
               {t(project.location, lang)}
             </span>
           )}

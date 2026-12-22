@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Archive, ArrowLeft, ArrowRight, ArrowUpRight, Globe, X } from 'lucide-react';
 import { t, UI, type Lang, type Project } from '../data/projects';
@@ -18,14 +18,19 @@ export function ProjectModal({
   onClose,
   onNavigate,
 }: ProjectModalProps) {
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const currentIndex = project ? projects.findIndex((p) => p.id === project.id) : -1;
   const hasPrev = currentIndex > 0;
   const hasNext = currentIndex >= 0 && currentIndex < projects.length - 1;
 
   useEffect(() => {
     if (!project) return;
+    const previousActive = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    // Move focus into the dialog cleanly
+    const rafId = window.requestAnimationFrame(() => closeBtnRef.current?.focus());
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -37,14 +42,18 @@ export function ProjectModal({
       }
     };
     window.addEventListener('keydown', handleKeyDown);
+
     return () => {
+      window.cancelAnimationFrame(rafId);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      previousActive?.focus?.();
     };
   }, [currentIndex, hasNext, hasPrev, onClose, onNavigate, project, projects]);
 
   const isDarkPlate = project?.imagePresentation === 'contain-dark';
   const isLightPlate = project?.imagePresentation === 'contain-light';
+  const gallery = project?.galleryImages;
 
   return (
     <AnimatePresence>
@@ -72,7 +81,7 @@ export function ProjectModal({
             {/* Top bar */}
             <div className="px-5 sm:px-7 py-3.5 border-b border-[#DFDDD6] flex items-center justify-between gap-4 shrink-0 bg-[#FAF9F6]">
               <div className="min-w-0">
-                <div className="font-eyebrow flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] uppercase tracking-[0.07em] text-[#78746C]">
+                <div className="font-eyebrow flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] uppercase tracking-[0.07em] text-[#68645C]">
                   <span className="font-medium text-[#006AFF] tabular-nums">
                     {String(currentIndex + 1).padStart(2, '0')} /{' '}
                     {String(projects.length).padStart(2, '0')}
@@ -116,6 +125,7 @@ export function ProjectModal({
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
+                  ref={closeBtnRef}
                   type="button"
                   onClick={onClose}
                   aria-label={t(UI.modal.close, lang)}
@@ -126,35 +136,62 @@ export function ProjectModal({
               </div>
             </div>
 
-            {/* Body: 8 cols visual plate + 4 cols case study sidebar */}
+            {/* Body: 8 cols visual gallery + 4 cols case study sidebar */}
             <div className="overflow-y-auto flex-1 bg-[#F3F2EE]">
               <div className="grid grid-cols-1 lg:grid-cols-12 min-h-full">
-                <div className="lg:col-span-8 p-4 sm:p-6 lg:p-8 flex items-center justify-center">
-                  <figure
-                    className={`w-full border overflow-hidden flex items-center justify-center ${
-                      isDarkPlate
-                        ? 'bg-[#151513] border-[#262623] p-8 sm:p-12'
-                        : isLightPlate
-                          ? 'bg-[#FAF9F6] border-[#DFDDD6] p-8 sm:p-12'
-                          : 'bg-[#FAF9F6] border-[#DFDDD6]'
-                    }`}
-                  >
-                    <img
-                      src={project.image}
-                      alt={t(project.imageAlt, lang)}
-                      className={
-                        isDarkPlate || isLightPlate
-                          ? 'max-h-[60dvh] w-auto max-w-full object-contain'
-                          : 'w-full h-auto max-h-[66dvh] object-contain block'
-                      }
-                    />
-                  </figure>
+                <div className="lg:col-span-8 p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
+                  {gallery && gallery.length > 1 ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                      {gallery.map((item, idx) => (
+                        <figure
+                          key={item.src}
+                          className={`bg-[#FAF9F6] border border-[#DFDDD6] overflow-hidden ${
+                            gallery.length === 3 && idx === 0 ? 'sm:col-span-2' : ''
+                          }`}
+                        >
+                          <img
+                            src={item.src}
+                            alt={t(item.alt, lang)}
+                            loading={idx === 0 ? 'eager' : 'lazy'}
+                            decoding="async"
+                            className="w-full h-auto block mx-auto"
+                          />
+                          {item.caption ? (
+                            <figcaption className="px-3.5 py-2 border-t border-[#DFDDD6] font-eyebrow text-[11px] text-[#68645C]">
+                              {t(item.caption, lang)}
+                            </figcaption>
+                          ) : null}
+                        </figure>
+                      ))}
+                    </div>
+                  ) : (
+                    <figure
+                      className={`w-full border overflow-hidden flex items-center justify-center ${
+                        isDarkPlate
+                          ? 'bg-[#151513] border-[#262623] p-8 sm:p-12'
+                          : isLightPlate
+                            ? 'bg-[#FAF9F6] border-[#DFDDD6] p-8 sm:p-12'
+                            : 'bg-[#FAF9F6] border-[#DFDDD6]'
+                      }`}
+                    >
+                      <img
+                        src={project.image}
+                        alt={t(project.imageAlt, lang)}
+                        decoding="async"
+                        className={
+                          isDarkPlate || isLightPlate
+                            ? 'max-h-[60dvh] w-auto max-w-full object-contain'
+                            : 'w-full h-auto max-h-[66dvh] object-contain block'
+                        }
+                      />
+                    </figure>
+                  )}
                 </div>
 
                 <aside className="lg:col-span-4 bg-[#FAF9F6] border-t lg:border-t-0 lg:border-l border-[#DFDDD6] p-5 sm:p-6 flex flex-col justify-between gap-6">
                   <div className="space-y-4">
                     <div>
-                      <p className="font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#78746C]">
+                      <p className="font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#68645C]">
                         {t(UI.modal.client, lang)}
                       </p>
                       <p className="text-sm font-medium text-[#111110] mt-1">
@@ -163,7 +200,7 @@ export function ProjectModal({
                     </div>
 
                     <div>
-                      <p className="font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#78746C]">
+                      <p className="font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#68645C]">
                         {t(UI.modal.role, lang)}
                       </p>
                       <p className="font-editorial italic text-[17px] text-[#111110] mt-0.5 leading-snug">
@@ -172,7 +209,7 @@ export function ProjectModal({
                     </div>
 
                     <div className="pt-4 border-t border-[#DFDDD6]">
-                      <p className="font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#78746C] mb-1.5">
+                      <p className="font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#68645C] mb-1.5">
                         {t(UI.modal.overview, lang)}
                       </p>
                       <p className="text-sm text-[#474540] leading-relaxed">
@@ -181,7 +218,7 @@ export function ProjectModal({
                     </div>
 
                     <div className="pt-4 border-t border-[#DFDDD6]">
-                      <p className="font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#78746C] mb-2">
+                      <p className="font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#68645C] mb-2">
                         {t(UI.modal.deliverables, lang)}
                       </p>
                       <ul className="space-y-1.5 text-sm text-[#474540]">
@@ -230,7 +267,7 @@ export function ProjectModal({
                     ) : null}
                   </div>
 
-                  <p className="pt-4 border-t border-[#DFDDD6] font-eyebrow text-[11px] text-[#78746C]">
+                  <p className="pt-4 border-t border-[#DFDDD6] font-eyebrow text-[11px] text-[#68645C]">
                     {t(UI.modal.keyboardHint, lang)}
                   </p>
                 </aside>

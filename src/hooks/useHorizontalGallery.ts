@@ -6,8 +6,16 @@ interface UseHorizontalGalleryOptions {
 }
 
 export function useHorizontalGallery({ itemCount, disabled = false }: UseHorizontalGalleryOptions) {
+  // Callback ref state guarantees listeners ALWAYS attach when the element mounts
+  // (including after AnimatePresence view switches).
+  const [trackEl, setTrackEl] = useState<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
+
+  const setTrackRef = useCallback((node: HTMLDivElement | null) => {
+    trackRef.current = node;
+    setTrackEl(node);
+  }, []);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -62,7 +70,6 @@ export function useHorizontalGallery({ itemCount, disabled = false }: UseHorizon
       setCanPrev((prev) => (prev === nextCanPrev ? prev : nextCanPrev));
       setCanNext((prev) => (prev === nextCanNext ? prev : nextCanNext));
 
-      // Compute active card & subtle parallax inside each card frame without triggering React re-renders
       const cards = el.querySelectorAll<HTMLElement>('[data-gallery-card]');
       const viewportRect = el.getBoundingClientRect();
       const viewportCenter = viewportRect.left + viewportRect.width * 0.35;
@@ -85,7 +92,10 @@ export function useHorizontalGallery({ itemCount, disabled = false }: UseHorizon
           if (parallaxImg) {
             const norm = Math.max(
               -1,
-              Math.min(1, (cardCenter - (viewportRect.left + viewportRect.width * 0.5)) / viewportRect.width)
+              Math.min(
+                1,
+                (cardCenter - (viewportRect.left + viewportRect.width * 0.5)) / viewportRect.width
+              )
             );
             const shiftPx = norm * -9;
             parallaxImg.style.setProperty('--parallax-x', `${shiftPx.toFixed(2)}px`);
@@ -139,33 +149,34 @@ export function useHorizontalGallery({ itemCount, disabled = false }: UseHorizon
     s.rafId = window.requestAnimationFrame(step);
   }, [updateVisualMetrics]);
 
-  // Reset cleanly when filtered list changes
+  // Reset cleanly whenever filtered list changes or track mounts
   useEffect(() => {
-    const el = trackRef.current;
+    if (!trackEl) return;
     const s = stateRef.current;
     s.targetX = 0;
     s.currentX = 0;
     s.activeIndex = 0;
     setActiveIndex(0);
-    if (el) {
-      el.scrollLeft = 0;
-      const id = window.requestAnimationFrame(() => updateVisualMetrics(0));
-      return () => window.cancelAnimationFrame(id);
-    }
-  }, [itemCount, updateVisualMetrics]);
+    trackEl.scrollLeft = 0;
+    const id = window.requestAnimationFrame(() => updateVisualMetrics(0));
+    return () => window.cancelAnimationFrame(id);
+  }, [itemCount, trackEl, updateVisualMetrics]);
 
-  // Wheel & pointer drag handlers
+  // Attach wheel (on window so scrolling anywhere over the gallery view works) + pointer drag
   useEffect(() => {
-    const el = trackRef.current;
-    if (!el || disabled) return;
+    if (!trackEl || disabled) return;
 
     const handleWheel = (e: WheelEvent) => {
       if (e.ctrlKey) return; // keep browser pinch-zoom intact
 
+      // On narrow mobile viewports allow normal vertical scrolling when cursor isn't inside track
+      const target = e.target as Node | null;
+      if (window.innerWidth < 768 && target && !trackEl.contains(target)) return;
+
       const max = getMaxScroll();
       if (max <= 0) return;
 
-      const unitScale = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? el.clientWidth * 0.8 : 1;
+      const unitScale = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? trackEl.clientWidth * 0.8 : 1;
       const primaryDelta =
         Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX * unitScale : e.deltaY * unitScale;
 
@@ -173,17 +184,15 @@ export function useHorizontalGallery({ itemCount, disabled = false }: UseHorizon
 
       e.preventDefault();
       const s = stateRef.current;
-      // Sync if native touch scroll moved the container
       if (!s.rafId) {
-        s.currentX = el.scrollLeft;
-        s.targetX = el.scrollLeft;
+        s.currentX = trackEl.scrollLeft;
+        s.targetX = trackEl.scrollLeft;
       }
-      s.targetX = clampX(s.targetX + primaryDelta * 1.15);
+      s.targetX = clampX(s.targetX + primaryDelta * 1.2);
       startLoop();
     };
 
     const handlePointerDown = (e: PointerEvent) => {
-      // Only mouse primary button uses custom drag-with-momentum; touch uses native smooth scroll
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       const target = e.target as HTMLElement | null;
       if (target?.closest('a[href]')) return;
@@ -196,8 +205,8 @@ export function useHorizontalGallery({ itemCount, disabled = false }: UseHorizon
       s.lastPointerTime = performance.now();
       s.velocity = 0;
       if (!s.rafId) {
-        s.currentX = el.scrollLeft;
-        s.targetX = el.scrollLeft;
+        s.currentX = trackEl.scrollLeft;
+        s.targetX = trackEl.scrollLeft;
       }
     };
 
@@ -216,7 +225,7 @@ export function useHorizontalGallery({ itemCount, disabled = false }: UseHorizon
         const now = performance.now();
         const dt = Math.max(1, now - s.lastPointerTime);
         const dx = e.clientX - s.lastClientX;
-        const instantVel = dx / dt; // px per ms
+        const instantVel = dx / dt;
         s.velocity = s.velocity * 0.55 + instantVel * 0.45;
         s.lastClientX = e.clientX;
         s.lastPointerTime = now;
@@ -236,7 +245,6 @@ export function useHorizontalGallery({ itemCount, disabled = false }: UseHorizon
         setIsDragging(false);
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!reducedMotion && Math.abs(s.velocity) > 0.08) {
-          // Coast naturally with release momentum
           s.targetX = clampX(s.targetX - s.velocity * 320);
           startLoop();
         }
@@ -246,9 +254,9 @@ export function useHorizontalGallery({ itemCount, disabled = false }: UseHorizon
     const handleNativeScroll = () => {
       const s = stateRef.current;
       if (!s.rafId) {
-        s.currentX = el.scrollLeft;
-        s.targetX = el.scrollLeft;
-        updateVisualMetrics(el.scrollLeft);
+        s.currentX = trackEl.scrollLeft;
+        s.targetX = trackEl.scrollLeft;
+        updateVisualMetrics(trackEl.scrollLeft);
       }
     };
 
@@ -256,21 +264,21 @@ export function useHorizontalGallery({ itemCount, disabled = false }: UseHorizon
       const s = stateRef.current;
       s.targetX = clampX(s.targetX);
       s.currentX = clampX(s.currentX);
-      updateVisualMetrics(el.scrollLeft);
+      updateVisualMetrics(trackEl.scrollLeft);
     };
 
-    el.addEventListener('wheel', handleWheel, { passive: false });
-    el.addEventListener('pointerdown', handlePointerDown);
-    el.addEventListener('scroll', handleNativeScroll, { passive: true });
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    trackEl.addEventListener('pointerdown', handlePointerDown);
+    trackEl.addEventListener('scroll', handleNativeScroll, { passive: true });
     window.addEventListener('pointermove', handlePointerMove, { passive: false });
     window.addEventListener('pointerup', handlePointerUp);
     window.addEventListener('pointercancel', handlePointerUp);
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
-      el.removeEventListener('wheel', handleWheel);
-      el.removeEventListener('pointerdown', handlePointerDown);
-      el.removeEventListener('scroll', handleNativeScroll);
+      window.removeEventListener('wheel', handleWheel);
+      trackEl.removeEventListener('pointerdown', handlePointerDown);
+      trackEl.removeEventListener('scroll', handleNativeScroll);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerup', handlePointerUp);
       window.removeEventListener('pointercancel', handlePointerUp);
@@ -280,7 +288,7 @@ export function useHorizontalGallery({ itemCount, disabled = false }: UseHorizon
         stateRef.current.rafId = 0;
       }
     };
-  }, [clampX, disabled, getMaxScroll, startLoop, updateVisualMetrics]);
+  }, [clampX, disabled, getMaxScroll, startLoop, trackEl, updateVisualMetrics]);
 
   const scrollByStep = useCallback(
     (direction: -1 | 1) => {
@@ -309,7 +317,7 @@ export function useHorizontalGallery({ itemCount, disabled = false }: UseHorizon
   }, []);
 
   return {
-    trackRef,
+    setTrackRef,
     progressBarRef,
     activeIndex,
     isDragging,
