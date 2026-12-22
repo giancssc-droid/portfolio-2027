@@ -204,14 +204,14 @@ export const PROJECTS: Project[] = [
         en: 'Editorial portrait treatment and personal brand consistency',
       },
     ],
-    image: '/assets/ezequiel-1.jpg',
+    image: '/assets/ezequiel-1.jpg.png',
     imageAlt: {
       es: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
       en: 'Carousel cover for Ezequiel Cortés: Starting a labor claim?',
     },
     galleryImages: [
       {
-        src: '/assets/ezequiel-1.jpg',
+        src: '/assets/ezequiel-1.jpg.png',
         alt: {
           es: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
           en: 'Carousel cover for Ezequiel Cortés: Starting a labor claim?',
@@ -222,7 +222,7 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        src: '/assets/ezequiel-2.jpg',
+        src: '/assets/ezequiel-2.jpg.png',
         alt: {
           es: 'Pieza editorial con retrato de Ezequiel Cortés: Cada caso tiene su camino',
           en: 'Editorial portrait piece for Ezequiel Cortés: Every case has its path',
@@ -233,7 +233,7 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        src: '/assets/ezequiel-3.jpg',
+        src: '/assets/ezequiel-3.jpg.png',
         alt: {
           es: 'Publicación de Ezequiel Cortés: Mi consejo, tratar de conciliar',
           en: 'Post for Ezequiel Cortés: My advice, try to mediate',
