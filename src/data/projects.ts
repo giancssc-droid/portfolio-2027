@@ -101,69 +101,69 @@ export const PROJECTS: Project[] = [
       es: 'Grupo MATJER — Pintura Industrial, Civil y Demarcaciones',
       en: 'Grupo MATJER — Industrial, Architectural Painting & Markings',
     },
-    category: 'branding',
-    categoryLabel: { es: 'Branding', en: 'Branding' },
+    category: 'grafico',
+    categoryLabel: { es: 'Diseño gráfico', en: 'Graphic Design' },
     location: { es: 'Bahía Blanca, AR', en: 'Bahía Blanca, AR' },
     periodLabel: { es: 'Reciente', en: 'Recent' },
     role: {
-      es: 'Dirección Visual & Campaña Comercial B2B',
-      en: 'Visual Direction & B2B Campaign Design',
+      es: 'Director de Arte',
+      en: 'Art Director',
     },
     summary: {
-      es: 'Sistema gráfico comercial y serie de piezas de alto impacto para empresa de pintura industrial, protección anticorrosiva, obra civil y demarcación vial airless con base en Bahía Blanca y alcance nacional.',
-      en: 'Commercial visual system and high-impact B2B campaign series for an industrial painting, anti-corrosion protection, architectural coating, and airless floor-marking company based in Bahía Blanca.',
+      es: 'Dirección de arte integral de la campaña y comunicación visual de Grupo MATJER. Defino, dirijo y superviso el concepto creativo, la identidad visual (colores, tipografías, composiciones y estilo), la coherencia de marca y la calidad de cada pieza antes de su publicación — decidiendo qué debe transmitir cada mensaje y cómo comunicarlo visualmente.',
+      en: 'End-to-end art direction for Grupo MATJER’s B2B campaign and visual communication. I define, direct, and oversee the creative concept, visual identity (color, typography, composition, and style), brand coherence, and final quality approval before publication — deciding what each piece should communicate and how to express it visually.',
     },
     deliverables: [
       {
-        es: 'Dirección de arte y sistema de grillas B2B en azul industrial y verde',
-        en: 'Art direction and B2B visual grid system in industrial navy & green',
+        es: 'Dirección creativa y conceptos visuales alineados con objetivos comerciales',
+        en: 'Creative direction and visual concepts aligned with commercial goals',
       },
       {
-        es: 'Piezas de campaña para protección anticorrosiva, pintura civil y demarcación airless',
-        en: 'Campaign creatives for anti-corrosion, civil painting & airless marking',
+        es: 'Identidad visual (colores, tipografías, composiciones y estilo gráfico) y coherencia de marca',
+        en: 'Visual identity (color, typography, composition & graphic style) and brand coherence',
       },
       {
-        es: 'Jerarquía tipográfica de conversión y llamados claros a cotización',
-        en: 'Conversion-focused typographic hierarchy and quote CTAs',
+        es: 'Supervisión creativa, dirección estética, innovación visual y control de calidad final',
+        en: 'Creative supervision, aesthetic direction, visual innovation & final quality control',
       },
     ],
     image: '/assets/matjer-1.jpg',
     imageAlt: {
-      es: 'Campaña Grupo MATJER: Protegé tus estructuras de la corrosión',
-      en: 'Grupo MATJER campaign: Protect your structures from corrosion',
+      es: 'Campaña Grupo MATJER: Recuperamos tu piso sin demolerlo',
+      en: 'Grupo MATJER campaign: Industrial floor restoration without demolition',
     },
     galleryImages: [
       {
         src: '/assets/matjer-1.jpg',
         alt: {
-          es: 'Campaña Grupo MATJER: Protegé tus estructuras de la corrosión',
-          en: 'Grupo MATJER campaign: Protect your structures from corrosion',
+          es: 'Campaña Grupo MATJER: Recuperamos tu piso sin demolerlo',
+          en: 'Grupo MATJER campaign: Industrial floor restoration without demolition',
         },
         caption: {
-          es: 'Protección anticorrosiva — tanques, cañerías y estructuras metálicas',
-          en: 'Anti-corrosion protection — tanks, pipelines & metal structures',
+          es: 'Recuperación de pisos industriales sin demoler ni frenar la operación',
+          en: 'Industrial floor restoration without demolition or operational downtime',
         },
       },
       {
         src: '/assets/matjer-2.jpg',
         alt: {
-          es: 'Campaña Grupo MATJER: Pintura civil y arquitectónica',
-          en: 'Grupo MATJER campaign: Civil and architectural painting',
+          es: 'Campaña Grupo MATJER: Servicio industrial y demarcación airless',
+          en: 'Grupo MATJER campaign: Industrial service and airless marking',
         },
         caption: {
-          es: 'Pintura civil y arquitectónica para edificios e instituciones',
-          en: 'Civil and architectural painting for buildings and institutions',
+          es: 'Servicio industrial — demarcación de plantas, playas y calles con tecnología airless',
+          en: 'Industrial service — plant, lot, and roadway markings with airless tech',
         },
       },
       {
         src: '/assets/matjer-3.jpg',
         alt: {
-          es: 'Campaña Grupo MATJER: Servicio industrial y demarcación airless',
-          en: 'Grupo MATJER campaign: Industrial service and airless marking',
+          es: 'Campaña Grupo MATJER: ¿Tenés una obra en marcha?',
+          en: 'Grupo MATJER campaign: Do you have a project underway?',
         },
         caption: {
-          es: 'Servicio industrial — demarcación de plantas y playas con tecnología airless',
-          en: 'Industrial service — plant and floor markings with airless tech',
+          es: 'Pintura civil y de obra junto a Sherwin-Williams, Alba, Sika, Hempel e International',
+          en: 'Civil and architectural painting with Sherwin-Williams, Alba, Sika, Hempel & International',
         },
       },
     ],
@@ -178,40 +178,40 @@ export const PROJECTS: Project[] = [
       es: 'Ezequiel Cortés — Abogado Laboral',
       en: 'Ezequiel Cortés — Labor Law Attorney',
     },
-    category: 'branding',
-    categoryLabel: { es: 'Branding', en: 'Branding' },
+    category: 'grafico',
+    categoryLabel: { es: 'Diseño gráfico', en: 'Graphic Design' },
     location: { es: 'Bahía Blanca, AR', en: 'Bahía Blanca, AR' },
     periodLabel: { es: 'Reciente', en: 'Recent' },
     role: {
-      es: 'Identidad Visual Editorial & Contenido Jurídico',
-      en: 'Editorial Brand Identity & Legal Content System',
+      es: 'Director de Arte',
+      en: 'Art Director',
     },
     summary: {
-      es: 'Dirección visual sobria y fotográfica para abogado especialista en derecho laboral en Bahía Blanca, combinando retrato editorial, tipografía con autoridad y mensajes educativos directos orientados a consultas por WhatsApp.',
-      en: 'Sober, photography-led visual direction for a labor law specialist in Bahía Blanca, pairing editorial portraiture, authoritative typography, and clear educational messaging built to drive WhatsApp consultations.',
+      es: 'Dirección de arte de la comunicación visual y los carruseles educativos de Ezequiel Cortés. Defino, dirijo y superviso el concepto creativo, la identidad visual (colores, tipografías, composiciones y tratamiento fotográfico), la coherencia de marca y el control de calidad de cada pieza antes de su publicación — transformando una estrategia legal en comunicación clara y profesional.',
+      en: 'Art direction for Ezequiel Cortés’s visual communication and educational carousels. I define, direct, and oversee the creative concept, visual identity (color, typography, composition, and photo direction), brand coherence, and quality approval before publication — turning a legal communication strategy into clear, trustworthy visuals.',
     },
     deliverables: [
       {
-        es: 'Sistema gráfico editorial en tonos oscuros con acento amarillo trazo manual',
-        en: 'Dark editorial graphic system with hand-drawn amber highlight accents',
+        es: 'Dirección creativa y conceptos visuales alineados con objetivos de comunicación',
+        en: 'Creative direction and visual concepts aligned with communication goals',
       },
       {
-        es: 'Carruseles y publicaciones educativas sobre reclamos laborales y conciliación',
-        en: 'Educational carousels and posts on labor claims and mediation',
+        es: 'Identidad visual editorial, dirección estética de fotografía y coherencia de marca',
+        en: 'Editorial visual identity, photography aesthetic direction & brand coherence',
       },
       {
-        es: 'Tratamiento fotográfico de retrato y coherencia de marca personal',
-        en: 'Editorial portrait treatment and personal brand consistency',
+        es: 'Supervisión creativa, innovación visual y control de calidad previo a publicación',
+        en: 'Creative supervision, visual innovation & pre-publication quality control',
       },
     ],
-    image: '/assets/ezequiel-1.jpg.png',
+    image: '/assets/ezequiel-1.jpg',
     imageAlt: {
       es: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
       en: 'Carousel cover for Ezequiel Cortés: Starting a labor claim?',
     },
     galleryImages: [
       {
-        src: '/assets/ezequiel-1.jpg.png',
+        src: '/assets/ezequiel-1.jpg',
         alt: {
           es: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
           en: 'Carousel cover for Ezequiel Cortés: Starting a labor claim?',
@@ -233,7 +233,7 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        src: '/assets/ezequiel-3.jpg.png',
+        src: '/assets/ezequiel-3.jpg',
         alt: {
           es: 'Publicación de Ezequiel Cortés: Mi consejo, tratar de conciliar',
           en: 'Post for Ezequiel Cortés: My advice, try to mediate',
@@ -793,10 +793,10 @@ export const METRICS: { value: Localized; label: Localized }[] = [
     },
   },
   {
-    value: { es: '3 idiomas', en: '3 languages' },
+    value: { es: '2 idiomas', en: '2 languages' },
     label: {
-      es: 'Español nativo · Inglés escrito/técnico (95% diario) · Italiano',
-      en: 'Native Spanish · Fluent written/technical English · Italian',
+      es: 'Español nativo · Inglés escrito/técnico (95% diario)',
+      en: 'Native Spanish · Fluent written/technical English',
     },
   },
 ];
@@ -952,10 +952,6 @@ export const LANGUAGES: { name: Localized; detail: Localized }[] = [
       en: 'Fluent written (95% daily commercial operations) & strong technical English',
     },
   },
-  {
-    name: { es: 'Italiano', en: 'Italian' },
-    detail: { es: 'Dominio comunicativo', en: 'Conversational proficiency' },
-  },
 ];
 
 export const ADDITIONAL_CLIENTS = [
@@ -1088,8 +1084,8 @@ export const UI = {
     },
     contactEyebrow: { es: '04 / CONTACTO & DOSSIER', en: '04 / CONTACT & DOSSIER' },
     contactSub: {
-      es: 'Disponible para sumarme a equipos remotos (operaciones digitales, diseño o web) y para proyectos puntuales de identidad visual, campañas o desarrollo web.',
-      en: 'Available for remote roles (digital operations, design, or web) and select freelance engagements in brand identity, campaigns, or web development.',
+      es: 'Disponible para sumarme a equipos remotos (operaciones digitales, CRM, IA, automatizaciones, diseño o web) y para proyectos puntuales de identidad visual, campañas o desarrollo web.',
+      en: 'Available for remote roles (digital operations, CRM, AI, automation, design, or web) and select freelance engagements in brand identity, campaigns, or web development.',
     },
     emailLabel: { es: 'Correo electrónico', en: 'Email address' },
     phoneLabel: { es: 'Teléfono / WhatsApp', en: 'Phone / WhatsApp' },

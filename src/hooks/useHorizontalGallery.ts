@@ -103,6 +103,12 @@ export function useHorizontalGallery({ itemCount, disabled = false }: UseHorizon
         }
       });
 
+      if (scrollLeft <= 12) {
+        closestIndex = 0;
+      } else if (scrollLeft >= max - 12 && cards.length > 0) {
+        closestIndex = cards.length - 1;
+      }
+
       if (stateRef.current.activeIndex !== closestIndex) {
         stateRef.current.activeIndex = closestIndex;
         setActiveIndex(closestIndex);

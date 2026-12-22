@@ -270,8 +270,8 @@ export function AboutView({ lang, onBackToWork }: AboutViewProps) {
           ))}
         </div>
 
-        {/* 4-Column Languages Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 py-10 border-b border-[#DFDDD6]">
+        {/* 3-Column Languages Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-10 border-b border-[#DFDDD6]">
           <div className="space-y-1">
             <p className="font-eyebrow text-[10.5px] uppercase tracking-[0.07em] text-[#68645C]">
               {t(UI.about.languagesTitle, lang)}
