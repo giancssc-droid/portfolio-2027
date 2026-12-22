@@ -1,10 +1,11 @@
 import { memo } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import type { Project } from '../data/projects';
+import { t, UI, type Lang, type Project } from '../data/projects';
 
 interface GalleryCardProps {
   project: Project;
+  lang: Lang;
   displayIndex: number;
   isActive: boolean;
   onSelect: (project: Project) => void;
@@ -12,6 +13,7 @@ interface GalleryCardProps {
 
 export const GalleryCard = memo(function GalleryCard({
   project,
+  lang,
   displayIndex,
   isActive,
   onSelect,
@@ -59,7 +61,7 @@ export const GalleryCard = memo(function GalleryCard({
       <button
         type="button"
         onClick={() => onSelect(project)}
-        aria-label={`${project.title} — Ver detalle`}
+        aria-label={`${project.title} — ${t(UI.gallery.inspect, lang)}`}
         className={`group relative w-full overflow-hidden text-left border cursor-pointer transition-[border-color,box-shadow] duration-300 gallery-plate-frame ${plateSurfaceClass} ${
           isActive
             ? 'border-[#C9C6BD] shadow-[0_14px_34px_-22px_rgba(17,17,16,0.28)]'
@@ -69,7 +71,7 @@ export const GalleryCard = memo(function GalleryCard({
         <img
           data-parallax-img={isCover ? 'true' : undefined}
           src={project.image}
-          alt={project.imageAlt}
+          alt={t(project.imageAlt, lang)}
           draggable={false}
           loading={displayIndex < 4 ? 'eager' : 'lazy'}
           decoding="async"
@@ -83,7 +85,7 @@ export const GalleryCard = memo(function GalleryCard({
         ) : null}
 
         <span className="pointer-events-none absolute bottom-3 left-3 font-eyebrow text-[10px] uppercase tracking-[0.07em] px-2 py-1 bg-[#111110]/85 text-[#FAF9F6] opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0">
-          Ver proyecto
+          {t(UI.gallery.inspect, lang)}
         </span>
       </button>
 
@@ -107,13 +109,13 @@ export const GalleryCard = memo(function GalleryCard({
             </h2>
           </div>
           <p className="font-editorial italic text-[14.5px] leading-[1.3] text-[#63605A] mt-0.5 truncate pl-7">
-            {project.description}
+            {t(project.role, lang)}
           </p>
         </button>
 
         <div className="shrink-0 text-right">
           <span className="font-eyebrow text-[10.5px] uppercase tracking-[0.05em] text-[#78746C] block">
-            {project.categoryLabel}
+            {t(project.periodLabel, lang)}
           </span>
           {project.externalUrl ? (
             <a
@@ -123,12 +125,12 @@ export const GalleryCard = memo(function GalleryCard({
               onClick={(e) => e.stopPropagation()}
               className="font-eyebrow text-[11px] text-[#006AFF] hover:underline inline-flex items-center gap-0.5 mt-0.5"
             >
-              <span>{project.externalBadge === 'Live' ? 'Live' : 'Wayback'}</span>
+              <span>{project.externalKind === 'archive' ? 'Wayback' : 'Live'}</span>
               <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
             </a>
           ) : (
             <span className="font-eyebrow text-[11px] text-[#78746C] block mt-0.5">
-              {project.location}
+              {t(project.location, lang)}
             </span>
           )}
         </div>

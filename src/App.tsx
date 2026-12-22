@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from 'lucide-react';
-import { PROFILE, PROJECTS, type Project, type ProjectCategory } from './data/projects';
+import {
+  PROFILE,
+  PROJECTS,
+  t,
+  UI,
+  type Lang,
+  type Project,
+  type ProjectCategory,
+} from './data/projects';
 import { useHorizontalGallery } from './hooks/useHorizontalGallery';
 import { GalleryCard } from './components/GalleryCard';
 import { ProjectModal } from './components/ProjectModal';
@@ -11,17 +19,27 @@ import { AboutView } from './components/AboutView';
 type ActiveView = 'obra' | 'indice' | 'sobre-mi';
 type FilterOption = 'all' | ProjectCategory;
 
-const FILTERS: { id: FilterOption; label: string }[] = [
-  { id: 'all', label: 'Todos' },
-  { id: 'web', label: 'Web' },
-  { id: 'branding', label: 'Branding' },
-  { id: 'grafico', label: 'Gráfico' },
-];
+const FILTER_IDS: FilterOption[] = ['all', 'web', 'branding', 'grafico'];
+
+function getInitialLang(): Lang {
+  if (typeof window === 'undefined') return 'es';
+  const param = new URLSearchParams(window.location.search).get('lang');
+  return param === 'en' ? 'en' : 'es';
+}
 
 export default function App() {
+  const [lang, setLang] = useState<Lang>(getInitialLang);
   const [view, setView] = useState<ActiveView>('obra');
   const [filter, setFilter] = useState<FilterOption>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title =
+      lang === 'es'
+        ? 'Gian Spinali — Diseño Web, Branding & Operaciones Digitales'
+        : 'Gian Spinali — Web Design, Branding & Digital Operations';
+  }, [lang]);
 
   const filteredProjects = useMemo(() => {
     if (filter === 'all') return PROJECTS;
@@ -52,7 +70,6 @@ export default function App() {
     disabled: view !== 'obra' || selectedProject !== null,
   });
 
-  // Keyboard arrow support when viewing the gallery
   useEffect(() => {
     if (view !== 'obra' || selectedProject !== null) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -90,16 +107,19 @@ export default function App() {
             </button>
             <span className="hidden xl:inline-flex items-center gap-2 font-eyebrow text-[11px] uppercase tracking-[0.06em] text-[#78746C] pl-4 border-l border-[#DFDDD6] whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-[#006AFF]" />
-              <span>{PROFILE.status}</span>
+              <span>{t(PROFILE.status, lang)}</span>
             </span>
           </div>
 
-          <nav aria-label="Vistas del portafolio" className="hidden md:flex items-center gap-7 text-[13px] font-medium">
+          <nav
+            aria-label={lang === 'es' ? 'Vistas del portafolio' : 'Portfolio views'}
+            className="hidden md:flex items-center gap-7 text-[13px] font-medium"
+          >
             {(
               [
-                { id: 'obra', label: 'Obra', count: counts.all },
-                { id: 'indice', label: 'Índice' },
-                { id: 'sobre-mi', label: 'Sobre mí & Contacto' },
+                { id: 'obra', label: t(UI.nav.work, lang), count: counts.all },
+                { id: 'indice', label: t(UI.nav.index, lang) },
+                { id: 'sobre-mi', label: t(UI.nav.about, lang) },
               ] as const
             ).map((item) => {
               const active = view === item.id;
@@ -131,12 +151,47 @@ export default function App() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-3 sm:gap-3.5 shrink-0">
+            {/* ES / EN Language Toggle */}
+            <div
+              className="inline-flex items-center gap-1 font-eyebrow text-[11px] uppercase tracking-[0.06em]"
+              role="group"
+              aria-label={lang === 'es' ? 'Cambiar idioma' : 'Switch language'}
+            >
+              <button
+                type="button"
+                aria-pressed={lang === 'es'}
+                onClick={() => setLang('es')}
+                className={`px-1 py-0.5 cursor-pointer transition-colors ${
+                  lang === 'es'
+                    ? 'text-[#111110] font-medium underline underline-offset-4 decoration-[#006AFF]'
+                    : 'text-[#78746C] hover:text-[#111110]'
+                }`}
+              >
+                ES
+              </button>
+              <span className="text-[#C9C6BD]" aria-hidden="true">
+                /
+              </span>
+              <button
+                type="button"
+                aria-pressed={lang === 'en'}
+                onClick={() => setLang('en')}
+                className={`px-1 py-0.5 cursor-pointer transition-colors ${
+                  lang === 'en'
+                    ? 'text-[#111110] font-medium underline underline-offset-4 decoration-[#006AFF]'
+                    : 'text-[#78746C] hover:text-[#111110]'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+
             <button
               type="button"
               disabled
-              title="CV en actualización — próximamente"
-              aria-label="CV en actualización — próximamente"
+              title={t(UI.nav.cvDisabledTitle, lang)}
+              aria-label={t(UI.nav.cvDisabledTitle, lang)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#78746C] border border-[#DFDDD6] bg-[#EAE8E1]/50 opacity-65 cursor-not-allowed whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5 text-[#78746C]" aria-hidden="true" />
@@ -148,7 +203,7 @@ export default function App() {
               onClick={() => setView('sobre-mi')}
               className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#FAF9F6] bg-[#111110] hover:bg-[#006AFF] px-3.5 py-1.5 transition-colors whitespace-nowrap cursor-pointer"
             >
-              <span>Hablemos</span>
+              <span>{t(UI.nav.contactCta, lang)}</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
@@ -158,9 +213,9 @@ export default function App() {
         <div className="md:hidden border-t border-[#DFDDD6] px-5 h-11 flex items-center justify-between gap-4 bg-[#F3F2EE]">
           {(
             [
-              { id: 'obra', label: `Obra (${counts.all})` },
-              { id: 'indice', label: 'Índice' },
-              { id: 'sobre-mi', label: 'Sobre mí' },
+              { id: 'obra', label: `${t(UI.nav.work, lang)} (${counts.all})` },
+              { id: 'indice', label: t(UI.nav.index, lang) },
+              { id: 'sobre-mi', label: t(UI.nav.about, lang) },
             ] as const
           ).map((item) => {
             const active = view === item.id;
@@ -201,37 +256,37 @@ export default function App() {
               {/* Intro + Filter Tabs */}
               <section className="px-5 sm:px-8 lg:px-10 pt-5 sm:pt-6 pb-2 sm:pb-3 flex flex-col lg:flex-row lg:items-end justify-between gap-4 shrink-0">
                 <h1 className="text-[1.2rem] sm:text-[1.4rem] lg:text-[1.55rem] font-medium tracking-[-0.025em] leading-[1.28] text-[#111110] max-w-[46ch] text-balance">
-                  {PROFILE.headlineLead}{' '}
+                  {t(PROFILE.headlineLead, lang)}{' '}
                   <span className="font-editorial italic font-normal text-[#474540]">
-                    {PROFILE.headlineEditorial}
+                    {t(PROFILE.headlineEditorial, lang)}
                   </span>
                 </h1>
 
                 <div
                   className="flex flex-wrap items-center gap-5 shrink-0 font-eyebrow text-[11px] uppercase tracking-[0.07em]"
                   role="tablist"
-                  aria-label="Filtrar proyectos"
+                  aria-label={lang === 'es' ? 'Filtrar proyectos' : 'Filter projects'}
                 >
-                  {FILTERS.map((f) => {
-                    const selected = filter === f.id;
+                  {FILTER_IDS.map((id) => {
+                    const selected = filter === id;
                     return (
                       <button
-                        key={f.id}
+                        key={id}
                         type="button"
                         role="tab"
                         aria-selected={selected}
-                        onClick={() => setFilter(f.id)}
+                        onClick={() => setFilter(id)}
                         className={`relative pb-1.5 inline-flex items-baseline gap-1.5 transition-colors cursor-pointer ${
                           selected ? 'text-[#111110]' : 'text-[#78746C] hover:text-[#111110]'
                         }`}
                       >
-                        <span>{f.label}</span>
+                        <span>{t(UI.filters[id], lang)}</span>
                         <span
                           className={`tabular-nums ${
                             selected ? 'text-[#006AFF]' : 'text-[#78746C]'
                           }`}
                         >
-                          {String(counts[f.id]).padStart(2, '0')}
+                          {String(counts[id]).padStart(2, '0')}
                         </span>
                         {selected ? (
                           <motion.span
@@ -258,6 +313,7 @@ export default function App() {
                     <GalleryCard
                       key={project.id}
                       project={project}
+                      lang={lang}
                       displayIndex={idx}
                       isActive={idx === activeIndex}
                       onSelect={handleCardSelect}
@@ -266,17 +322,17 @@ export default function App() {
                 </AnimatePresence>
 
                 {/* End-of-row editorial CTA card */}
-                <aside className="snap-center shrink-0 w-[78vw] sm:w-[330px] md:w-[350px] pr-6 sm:pr-10 pl-2 sm:pl-4 flex flex-col justify-center border-l border-[#DFDDD6] self-center gallery-plate-frame">
+                <aside className="snap-center shrink-0 w-[78vw] sm:w-[340px] md:w-[360px] pr-6 sm:pr-10 pl-2 sm:pl-4 flex flex-col justify-center border-l border-[#DFDDD6] self-center gallery-plate-frame">
                   <div className="space-y-4 pl-6">
                     <p className="font-eyebrow text-[11px] uppercase tracking-[0.08em] text-[#006AFF]">
-                      {String(filteredProjects.length + 1).padStart(2, '0')} / SIGUIENTE PASO
+                      {String(filteredProjects.length + 1).padStart(2, '0')} /{' '}
+                      {t(UI.gallery.nextStepEyebrow, lang)}
                     </p>
                     <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] leading-[1.15] text-[#111110]">
-                      ¿Tienes un proyecto en mente?
+                      {t(UI.gallery.nextStepTitle, lang)}
                     </h2>
                     <p className="text-sm text-[#474540] leading-relaxed">
-                      Revisa mi experiencia en TECH4Web y trabajos freelance, o escríbeme directo
-                      por correo.
+                      {t(UI.gallery.nextStepBody, lang)}
                     </p>
                     <div className="pt-2 flex flex-col gap-2.5">
                       <button
@@ -284,16 +340,16 @@ export default function App() {
                         onClick={() => setView('sobre-mi')}
                         className="inline-flex items-center justify-between px-4 py-2.5 text-xs font-medium text-[#FAF9F6] bg-[#111110] hover:bg-[#006AFF] transition-colors cursor-pointer"
                       >
-                        <span>Ver Sobre mí y Contacto</span>
+                        <span>{t(UI.gallery.nextStepCta, lang)}</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </button>
                       <button
                         type="button"
                         disabled
-                        title="CV en actualización — próximamente"
+                        title={t(UI.nav.cvDisabledTitle, lang)}
                         className="inline-flex items-center justify-between px-4 py-2.5 text-xs font-medium text-[#78746C] bg-[#EAE8E1]/50 border border-[#DFDDD6] opacity-65 cursor-not-allowed"
                       >
-                        <span>CV — Próximamente</span>
+                        <span>{t(UI.nav.cvSoon, lang)}</span>
                         <Download className="w-4 h-4 text-[#78746C]" aria-hidden="true" />
                       </button>
                     </div>
@@ -326,7 +382,7 @@ export default function App() {
                       type="button"
                       disabled={!canPrev}
                       onClick={() => scrollByStep(-1)}
-                      aria-label="Proyecto anterior"
+                      aria-label={t(UI.gallery.prev, lang)}
                       className="inline-flex items-center justify-center w-7 h-7 text-[#111110] hover:text-[#006AFF] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
@@ -335,7 +391,7 @@ export default function App() {
                       type="button"
                       disabled={!canNext}
                       onClick={() => scrollByStep(1)}
-                      aria-label="Proyecto siguiente"
+                      aria-label={t(UI.gallery.next, lang)}
                       className="inline-flex items-center justify-center w-7 h-7 text-[#111110] hover:text-[#006AFF] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
                     >
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -349,12 +405,12 @@ export default function App() {
                       {activeProject.title}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span className="truncate">{activeProject.location}</span>
+                    <span className="truncate">{t(activeProject.location, lang)}</span>
                   </div>
                 ) : null}
 
                 <div className="flex items-center gap-4 font-eyebrow text-[11px] text-[#78746C] shrink-0">
-                  <span className="hidden sm:inline">Rueda o arrastra →</span>
+                  <span className="hidden sm:inline">{t(UI.gallery.hint, lang)}</span>
                   <a
                     href={`mailto:${PROFILE.email}`}
                     className="text-[#111110] hover:text-[#006AFF] transition-colors hidden lg:inline"
@@ -366,7 +422,7 @@ export default function App() {
                     onClick={() => setView('indice')}
                     className="sm:hidden text-[#111110] underline underline-offset-4 cursor-pointer"
                   >
-                    Ver índice
+                    {t(UI.gallery.viewIndex, lang)}
                   </button>
                 </div>
               </footer>
@@ -375,10 +431,11 @@ export default function App() {
             <IndexView
               key="view-indice"
               projects={PROJECTS}
+              lang={lang}
               onSelect={(project) => setSelectedProject(project)}
             />
           ) : (
-            <AboutView key="view-sobre-mi" />
+            <AboutView key="view-sobre-mi" lang={lang} />
           )}
         </AnimatePresence>
       </main>
@@ -387,6 +444,7 @@ export default function App() {
       <ProjectModal
         project={selectedProject}
         projects={view === 'obra' ? filteredProjects : PROJECTS}
+        lang={lang}
         onClose={() => setSelectedProject(null)}
         onNavigate={(next) => setSelectedProject(next)}
       />

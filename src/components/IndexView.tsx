@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import type { Project } from '../data/projects';
+import { t, UI, type Lang, type Project } from '../data/projects';
 
 interface IndexViewProps {
   projects: Project[];
+  lang: Lang;
   onSelect: (project: Project) => void;
 }
 
-export function IndexView({ projects, onSelect }: IndexViewProps) {
+export function IndexView({ projects, lang, onSelect }: IndexViewProps) {
   const [hoveredId, setHoveredId] = useState<string>(projects[0]?.id ?? '');
   const previewProject = projects.find((p) => p.id === hoveredId) ?? projects[0];
 
@@ -23,8 +24,10 @@ export function IndexView({ projects, onSelect }: IndexViewProps) {
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-10 items-start">
         <div>
           <div className="flex items-baseline justify-between pb-3 border-b border-[#DFDDD6] font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#78746C]">
-            <span>Índice de proyectos ({String(projects.length).padStart(2, '0')})</span>
-            <span className="hidden sm:inline">Disciplina · Ubicación</span>
+            <span>
+              {t(UI.index.heading, lang)} ({String(projects.length).padStart(2, '0')})
+            </span>
+            <span className="hidden sm:inline">{t(UI.index.colMeta, lang)}</span>
           </div>
 
           <ul className="divide-y divide-[#DFDDD6]">
@@ -54,19 +57,19 @@ export function IndexView({ projects, onSelect }: IndexViewProps) {
                           {project.title}
                         </span>
                         <span className="font-editorial italic text-[14px] text-[#63605A] block truncate">
-                          {project.description}
+                          {t(project.role, lang)}
                         </span>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-4 shrink-0 font-eyebrow text-[11px] text-[#78746C]">
                       <span className="hidden sm:inline uppercase tracking-[0.05em]">
-                        {project.categoryLabel}
+                        {t(project.categoryLabel, lang)}
                       </span>
                       <span className="hidden md:inline text-[#C9C6BD]" aria-hidden="true">
                         ·
                       </span>
-                      <span>{project.location}</span>
+                      <span>{t(project.location, lang)}</span>
                       <ArrowUpRight
                         className={`w-3.5 h-3.5 transition-transform ${
                           isHighlighted ? 'text-[#006AFF] translate-x-0.5 -translate-y-0.5' : ''
@@ -99,7 +102,7 @@ export function IndexView({ projects, onSelect }: IndexViewProps) {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.25 }}
                 src={previewProject.image}
-                alt={previewProject.imageAlt}
+                alt={t(previewProject.imageAlt, lang)}
                 className={
                   previewProject.imagePresentation.startsWith('contain')
                     ? 'w-full h-full object-contain'
@@ -113,7 +116,7 @@ export function IndexView({ projects, onSelect }: IndexViewProps) {
             </div>
             <div className="mt-3 flex items-baseline justify-between font-eyebrow text-[11px] text-[#78746C]">
               <span className="text-[#111110] font-medium">{previewProject.title}</span>
-              <span>{previewProject.location}</span>
+              <span>{t(previewProject.location, lang)}</span>
             </div>
           </aside>
         ) : null}

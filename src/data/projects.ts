@@ -1,23 +1,38 @@
-export type ProjectCategory = 'web' | 'branding' | 'grafico';
+export type Lang = 'es' | 'en';
 
+export interface Localized {
+  es: string;
+  en: string;
+}
+
+export function t(value: Localized, lang: Lang): string {
+  return value[lang];
+}
+
+export type ProjectCategory = 'web' | 'branding' | 'grafico';
 export type PlateFormat = 'web' | 'square' | 'portrait';
 
 export interface Project {
   id: string;
   index: string;
   title: string;
+  client: Localized;
   category: ProjectCategory;
-  categoryLabel: string;
-  location: string;
-  description: string;
+  categoryLabel: Localized;
+  location: Localized;
+  periodLabel: Localized;
+  role: Localized;
+  summary: Localized;
+  deliverables: Localized[];
   image: string;
-  imageAlt: string;
+  imageAlt: Localized;
   format: PlateFormat;
-  /** How the artwork should be framed inside the uniform-height plate */
   imagePresentation: 'cover-top' | 'cover-center' | 'contain-light' | 'contain-dark';
   externalUrl?: string;
-  externalLabel?: string;
+  externalLabel?: Localized;
   externalBadge?: string;
+  externalKind?: 'live' | 'live-redesigned' | 'archive';
+  externalNote?: Localized;
 }
 
 export const PROJECTS: Project[] = [
@@ -25,30 +40,91 @@ export const PROJECTS: Project[] = [
     id: 'sound-of-muzak',
     index: '01',
     title: 'Sound of Muzak',
+    client: {
+      es: 'Sound of Muzak — Proyecto Editorial Personal',
+      en: 'Sound of Muzak — Personal Editorial Project',
+    },
     category: 'web',
-    categoryLabel: 'Desarrollo web',
-    location: 'Proyecto personal',
-    description:
-      'Archivo musical mensual y curaduría editorial: discos elegidos a mano cada mes contra la música de fondo.',
+    categoryLabel: { es: 'Desarrollo web', en: 'Web Development' },
+    location: { es: 'Proyecto personal', en: 'Personal project' },
+    periodLabel: { es: '2026–2027', en: '2026–2027' },
+    role: {
+      es: 'Dirección de Arte, Diseño UI & Desarrollo Web',
+      en: 'Art Direction, UI Design & Web Development',
+    },
+    summary: {
+      es: 'Archivo musical mensual y curaduría editorial construida contra la música de fondo: seis discos elegidos a mano cada mes en una interfaz oscura con selector cronológico interactivo y fichas de escucha.',
+      en: 'Monthly music archive and editorial curation built against background music: six hand-picked albums every month inside a dark interactive timeline selector and listening showcase.',
+    },
+    deliverables: [
+      {
+        es: 'Concepto editorial, identidad visual oscura y selector mensual interactivo',
+        en: 'Editorial concept, dark visual identity, and interactive monthly selector',
+      },
+      {
+        es: 'Interfaz web en Next.js / React desplegada en Vercel con dominio propio',
+        en: 'Next.js / React web interface deployed on Vercel with custom domain',
+      },
+      {
+        es: 'Curaduría mensual y diseño responsivo para escritorio y móvil',
+        en: 'Monthly curation experience with responsive desktop and mobile layouts',
+      },
+    ],
     image: '/assets/muzak.png',
-    imageAlt: 'Interfaz web de Sound of Muzak — Archivo musical mensual',
+    imageAlt: {
+      es: 'Interfaz web de Sound of Muzak — Archivo musical mensual',
+      en: 'Sound of Muzak web interface — Monthly music archive',
+    },
     format: 'web',
     imagePresentation: 'cover-top',
     externalUrl: 'https://muzak.gianspinali.com/',
-    externalLabel: 'Visitar Sound of Muzak',
+    externalLabel: { es: 'Visitar Sound of Muzak', en: 'Visit Sound of Muzak' },
     externalBadge: 'Live',
+    externalKind: 'live',
+    externalNote: {
+      es: 'Sitio en producción diseñado, curado y desarrollado por mí.',
+      en: 'Live production site designed, curated, and built by me.',
+    },
   },
   {
     id: 'grupo-matjer',
     index: '02',
     title: 'Grupo MATJER',
+    client: {
+      es: 'Grupo MATJER — Pintura Industrial, Civil y Demarcaciones',
+      en: 'Grupo MATJER — Industrial, Architectural Painting & Markings',
+    },
     category: 'branding',
-    categoryLabel: 'Branding',
-    location: 'Bahía Blanca, AR',
-    description:
-      'Dirección visual y campaña comercial B2B para protección anticorrosiva y estructuras metálicas.',
+    categoryLabel: { es: 'Branding', en: 'Branding' },
+    location: { es: 'Bahía Blanca, AR', en: 'Bahía Blanca, AR' },
+    periodLabel: { es: 'Reciente', en: 'Recent' },
+    role: {
+      es: 'Dirección Visual & Campaña Comercial B2B',
+      en: 'Visual Direction & B2B Campaign Design',
+    },
+    summary: {
+      es: 'Sistema gráfico comercial y serie de piezas de alto impacto para empresa de pintura industrial, protección anticorrosiva, obra civil y demarcación vial airless con base en Bahía Blanca y alcance nacional.',
+      en: 'Commercial visual system and high-impact B2B campaign series for an industrial painting, anti-corrosion protection, architectural coating, and airless floor-marking company based in Bahía Blanca.',
+    },
+    deliverables: [
+      {
+        es: 'Dirección de arte y sistema de grillas B2B en azul industrial y verde',
+        en: 'Art direction and B2B visual grid system in industrial navy & green',
+      },
+      {
+        es: 'Piezas de campaña para protección anticorrosiva, pintura civil y demarcación airless',
+        en: 'Campaign creatives for anti-corrosion, civil painting & airless marking',
+      },
+      {
+        es: 'Jerarquía tipográfica de conversión y llamados claros a cotización',
+        en: 'Conversion-focused typographic hierarchy and quote CTAs',
+      },
+    ],
     image: '/assets/matjer-1.jpg',
-    imageAlt: 'Campaña Grupo MATJER: Protegé tus estructuras de la corrosión',
+    imageAlt: {
+      es: 'Campaña Grupo MATJER: Protegé tus estructuras de la corrosión',
+      en: 'Grupo MATJER campaign: Protect your structures from corrosion',
+    },
     format: 'portrait',
     imagePresentation: 'cover-center',
   },
@@ -56,13 +132,41 @@ export const PROJECTS: Project[] = [
     id: 'ezequiel-cortes',
     index: '03',
     title: 'Ezequiel Cortés',
+    client: {
+      es: 'Ezequiel Cortés — Abogado Laboral',
+      en: 'Ezequiel Cortés — Labor Law Attorney',
+    },
     category: 'branding',
-    categoryLabel: 'Branding',
-    location: 'Bahía Blanca, AR',
-    description:
-      'Identidad visual editorial y sistema de contenido jurídico para redes sociales.',
+    categoryLabel: { es: 'Branding', en: 'Branding' },
+    location: { es: 'Bahía Blanca, AR', en: 'Bahía Blanca, AR' },
+    periodLabel: { es: 'Reciente', en: 'Recent' },
+    role: {
+      es: 'Identidad Visual Editorial & Contenido Jurídico',
+      en: 'Editorial Brand Identity & Legal Content System',
+    },
+    summary: {
+      es: 'Dirección visual sobria y fotográfica para abogado especialista en derecho laboral en Bahía Blanca, combinando retrato editorial, tipografía con autoridad y mensajes educativos directos orientados a consultas por WhatsApp.',
+      en: 'Sober, photography-led visual direction for a labor law specialist in Bahía Blanca, pairing editorial portraiture, authoritative typography, and clear educational messaging built to drive WhatsApp consultations.',
+    },
+    deliverables: [
+      {
+        es: 'Sistema gráfico editorial en tonos oscuros con acento amarillo trazo manual',
+        en: 'Dark editorial graphic system with hand-drawn amber highlight accents',
+      },
+      {
+        es: 'Carruseles y publicaciones educativas sobre reclamos laborales y conciliación',
+        en: 'Educational carousels and posts on labor claims and mediation',
+      },
+      {
+        es: 'Tratamiento fotográfico de retrato y coherencia de marca personal',
+        en: 'Editorial portrait treatment and personal brand consistency',
+      },
+    ],
     image: '/assets/ezequiel-1.jpg',
-    imageAlt: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
+    imageAlt: {
+      es: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
+      en: 'Carousel cover for Ezequiel Cortés: Starting a labor claim?',
+    },
     format: 'portrait',
     imagePresentation: 'cover-center',
   },
@@ -70,47 +174,147 @@ export const PROJECTS: Project[] = [
     id: 'hotel-los-bordones',
     index: '04',
     title: 'Hotel Los Bordones',
+    client: {
+      es: 'Hotel Los Bordones (4 Estrellas)',
+      en: 'Hotel Los Bordones (4-Star Resort)',
+    },
     category: 'web',
-    categoryLabel: 'Desarrollo web',
-    location: 'Cumaná, VE',
-    description:
-      'Sitio web corporativo para el hotel, con secciones de habitaciones, servicios e instalaciones frente a la playa.',
+    categoryLabel: { es: 'Desarrollo web', en: 'Web Development' },
+    location: { es: 'Cumaná, VE', en: 'Cumaná, VE' },
+    periodLabel: { es: 'Web Corporativa', en: 'Corporate Web' },
+    role: {
+      es: 'Diseño & Desarrollo Web Institucional',
+      en: 'Corporate Web Design & Development',
+    },
+    summary: {
+      es: 'Sitio web institucional y turístico para uno de los hoteles emblemáticos de Cumaná. Enfoque fotográfico y editorial para destacar el acceso directo a la playa, categorías de habitaciones, instalaciones y guía turística del Estado Sucre.',
+      en: 'Institutional hospitality website for one of Cumaná’s landmark hotels. Photography-led editorial layout showcasing direct beach access, room categories, hotel facilities, and a local Sucre State destination guide.',
+    },
+    deliverables: [
+      {
+        es: 'Diseño web corporativo y turístico con acceso directo a reservas',
+        en: 'Hospitality corporate website with direct booking prompts',
+      },
+      {
+        es: 'Catálogo visual de habitaciones, restaurante e instalaciones',
+        en: 'Visual showcase of rooms, dining, and resort facilities',
+      },
+      {
+        es: 'Guía editorial de destinos turísticos del Estado Sucre',
+        en: 'Editorial local tourism guide for Sucre State',
+      },
+    ],
     image: '/assets/hotellosbordones.png',
-    imageAlt: 'Sitio web del Hotel Los Bordones',
+    imageAlt: {
+      es: 'Sitio web del Hotel Los Bordones frente a la playa',
+      en: 'Hotel Los Bordones beachfront website',
+    },
     format: 'web',
     imagePresentation: 'cover-top',
     externalUrl: 'https://hotellosbordones.com.ve/',
-    externalLabel: 'Ver sitio actual (con rediseño posterior)',
+    externalLabel: {
+      es: 'Ver dominio actual (rediseño posterior)',
+      en: 'View current domain (later redesigned)',
+    },
     externalBadge: 'Live',
+    externalKind: 'live-redesigned',
+    externalNote: {
+      es: 'Las capturas corresponden a la versión original diseñada y desarrollada por mí; el sitio actual fue remodelado posteriormente por otro equipo.',
+      en: 'Screenshots show the original version I designed and built; the live domain was later redesigned by another team.',
+    },
   },
   {
     id: 'rimale',
     index: '05',
-    title: 'Rimale',
+    title: 'RIMALE Brasil',
+    client: {
+      es: 'RIMALE — Componentes para Esquadrias',
+      en: 'RIMALE — Architectural Aluminum Components',
+    },
     category: 'web',
-    categoryLabel: 'Desarrollo web',
-    location: 'Brasil',
-    description:
-      'Tienda online para Rimale, fabricante brasileña de componentes para esquadrías, con catálogo de productos.',
+    categoryLabel: { es: 'Desarrollo web', en: 'Web Development' },
+    location: { es: 'Brasil · TECH4Web', en: 'Brazil · TECH4Web' },
+    periodLabel: { es: 'Archivo 2018', en: 'Archive 2018' },
+    role: {
+      es: 'Desarrollo Web & Catálogo Online Industrial',
+      en: 'Web Development & Industrial Online Catalog',
+    },
+    summary: {
+      es: 'Sitio institucional y catálogo online para fabricante brasileño de componentes de carpintería de aluminio, con estética industrial sobria, buscador directo y grilla limpia de herrajes y piezas técnicas.',
+      en: 'Corporate site and online catalog for a Brazilian manufacturer of aluminum frame components, pairing clean industrial branding with direct catalog search and a structured hardware grid.',
+    },
+    deliverables: [
+      {
+        es: 'Sitio web institucional con buscador de catálogo integrado',
+        en: 'Corporate website with integrated catalog search',
+      },
+      {
+        es: 'Grilla limpia de componentes técnicos y herrajes industriales',
+        en: 'Clean technical component and industrial hardware grid',
+      },
+      {
+        es: 'Jerarquía visual corporativa sobria para clientes B2B',
+        en: 'Restrained corporate visual hierarchy for B2B buyers',
+      },
+    ],
     image: '/assets/rimale.png',
-    imageAlt: 'Tienda online de Rimale',
+    imageAlt: {
+      es: 'Vista de escritorio del sitio web y catálogo industrial RIMALE Brasil',
+      en: 'Desktop view of RIMALE Brasil corporate website and catalog',
+    },
     format: 'web',
     imagePresentation: 'cover-top',
     externalUrl: 'https://web.archive.org/web/20181231042124/http://rimale.ind.br/site/',
-    externalLabel: 'Ver captura de archivo (2018)',
+    externalLabel: {
+      es: 'Ver versión original (Internet Archive 2018)',
+      en: 'View original build (Internet Archive 2018)',
+    },
     externalBadge: 'Archive 2018',
+    externalKind: 'archive',
+    externalNote: {
+      es: 'Versión original desarrollada por mí en TECH4Web, verificable en Internet Archive (el dominio fue rediseñado posteriormente).',
+      en: 'Original version built by me at TECH4Web, verifiable on Internet Archive (the live domain was later redesigned).',
+    },
   },
   {
     id: 'ion-fit',
     index: '06',
-    title: 'Ion Fit',
+    title: 'ION FIT',
+    client: {
+      es: 'Centro Integral de Acondicionamiento ION FIT',
+      en: 'ION FIT Functional Training Center',
+    },
     category: 'web',
-    categoryLabel: 'Desarrollo web',
-    location: 'Cumaná, VE',
-    description:
-      'Web para un centro de acondicionamiento físico: planes, instructores y disciplinas del gimnasio.',
+    categoryLabel: { es: 'Desarrollo web', en: 'Web Development' },
+    location: { es: 'Cumaná, VE', en: 'Cumaná, VE' },
+    periodLabel: { es: 'Web Corporativa', en: 'Corporate Web' },
+    role: {
+      es: 'Diseño UI & Desarrollo Web',
+      en: 'UI Design & Web Development',
+    },
+    summary: {
+      es: 'Sitio web comercial de alto contraste diseñado para convertir visitantes en miembros del centro de entrenamiento funcional, integrando disciplinas, equipo de instructores certificados, tabla comparativa de planes y testimonios.',
+      en: 'High-contrast commercial website built to convert visitors into gym members, combining training disciplines, certified coach profiles, a structured pricing comparison table, and member testimonials.',
+    },
+    deliverables: [
+      {
+        es: 'Arquitectura visual web y dirección fotográfica de portada',
+        en: 'Web visual architecture and high-contrast hero composition',
+      },
+      {
+        es: 'Sección de disciplinas, perfiles de entrenadores y testimonios',
+        en: 'Disciplines showcase, certified coaches, and testimonials',
+      },
+      {
+        es: 'Tabla comparativa de membresías y precios orientada a conversión',
+        en: 'Conversion-focused membership plans and pricing matrix',
+      },
+    ],
     image: '/assets/ionfit.jpg',
-    imageAlt: 'Sitio web de Ion Fit',
+    imageAlt: {
+      es: 'Sitio web de ION FIT',
+      en: 'ION FIT website',
+    },
     format: 'web',
     imagePresentation: 'cover-top',
   },
@@ -118,13 +322,37 @@ export const PROJECTS: Project[] = [
     id: 'ferrecumana',
     index: '07',
     title: 'Ferrecumaná',
+    client: {
+      es: 'Ferrecumaná — Ferretería & Tienda Online',
+      en: 'Ferrecumaná — Hardware Store & E-Commerce',
+    },
     category: 'branding',
-    categoryLabel: 'Branding',
-    location: 'Cumaná, VE',
-    description:
-      'Diseño de logo e identidad para redes sociales de esta ferretería con tienda online.',
+    categoryLabel: { es: 'Branding', en: 'Branding' },
+    location: { es: 'Cumaná, VE', en: 'Cumaná, VE' },
+    periodLabel: { es: 'Identidad', en: 'Identity' },
+    role: {
+      es: 'Logotipo & Sistema Visual para Redes',
+      en: 'Logo & Social Visual System',
+    },
+    summary: {
+      es: 'Diseño de logotipo e identidad visual para redes sociales de esta ferretería con tienda online, priorizando legibilidad en formato digital, señalética comercial y catálogos promocionales.',
+      en: 'Logo design and social media brand identity for a hardware retailer with an online storefront, built for crisp legibility across digital ads, catalogs, and signage.',
+    },
+    deliverables: [
+      {
+        es: 'Logotipo principal y variantes de aplicación',
+        en: 'Primary logo mark and usage variants',
+      },
+      {
+        es: 'Identidad visual para redes sociales y piezas promocionales',
+        en: 'Social media identity and promotional templates',
+      },
+    ],
     image: '/assets/ferrecumana.png',
-    imageAlt: 'Identidad de marca de Ferrecumaná',
+    imageAlt: {
+      es: 'Identidad de marca de Ferrecumaná',
+      en: 'Ferrecumaná brand identity',
+    },
     format: 'square',
     imagePresentation: 'contain-light',
   },
@@ -132,13 +360,37 @@ export const PROJECTS: Project[] = [
     id: 'arepas-cochiporki',
     index: '08',
     title: 'Arepas Cochiporki',
+    client: {
+      es: 'Arepas Cochiporki — Gastronomía',
+      en: 'Arepas Cochiporki — Food Brand',
+    },
     category: 'branding',
-    categoryLabel: 'Branding',
-    location: 'Venezuela',
-    description:
-      'Logo y piezas para redes sociales de esta arepera, con un estilo ilustrado y desenfadado.',
+    categoryLabel: { es: 'Branding', en: 'Branding' },
+    location: { es: 'Venezuela', en: 'Venezuela' },
+    periodLabel: { es: 'Identidad', en: 'Identity' },
+    role: {
+      es: 'Ilustración de Marca, Logo & Redes Sociales',
+      en: 'Brand Illustration, Logo & Social Assets',
+    },
+    summary: {
+      es: 'Logotipo ilustrado y piezas para redes sociales de esta arepera, con una estética desenfadada, cálida y reconocible a primera vista.',
+      en: 'Illustrated mascot logo and social media assets for an arepa eatery, crafted with a playful, warm, and instantly recognizable visual character.',
+    },
+    deliverables: [
+      {
+        es: 'Ilustración original de personaje y logotipo emblema',
+        en: 'Custom character illustration and badge logo',
+      },
+      {
+        es: 'Piezas promocionales y gráficas para redes sociales',
+        en: 'Promotional social media visuals and brand graphics',
+      },
+    ],
     image: '/assets/cochiporki.jpg',
-    imageAlt: 'Identidad de marca de Arepas Cochiporki',
+    imageAlt: {
+      es: 'Identidad de marca de Arepas Cochiporki',
+      en: 'Arepas Cochiporki brand identity',
+    },
     format: 'square',
     imagePresentation: 'cover-center',
   },
@@ -146,13 +398,37 @@ export const PROJECTS: Project[] = [
     id: 'german-bartender',
     index: '09',
     title: 'Germán Bartender',
+    client: {
+      es: 'Germán Bartender — Marca Personal',
+      en: 'Germán Bartender — Personal Brand',
+    },
     category: 'branding',
-    categoryLabel: 'Branding',
-    location: 'Venezuela',
-    description:
-      'Diseño de logo personal para un bartender profesional, combinando iniciales y coctelera.',
+    categoryLabel: { es: 'Branding', en: 'Branding' },
+    location: { es: 'Venezuela', en: 'Venezuela' },
+    periodLabel: { es: 'Identidad', en: 'Identity' },
+    role: {
+      es: 'Diseño de Logotipo Personal',
+      en: 'Personal Logo Design',
+    },
+    summary: {
+      es: 'Diseño de logotipo personal para un bartender profesional, integrando sus iniciales y la silueta de una coctelera en un monograma limpio y versátil sobre fondos oscuros.',
+      en: 'Personal logo mark for a professional bartender, combining initials and a cocktail shaker silhouette into a crisp, versatile monogram tailored for dark surfaces.',
+    },
+    deliverables: [
+      {
+        es: 'Monograma vectorial e isotipo de marca personal',
+        en: 'Vector monogram and personal brand mark',
+      },
+      {
+        es: 'Versiones en negativo para indumentaria, eventos y redes',
+        en: 'Negative variants for apparel, events, and social channels',
+      },
+    ],
     image: '/assets/germanbartender.png',
-    imageAlt: 'Logo de Germán Bartender',
+    imageAlt: {
+      es: 'Logo de Germán Bartender',
+      en: 'Germán Bartender logo',
+    },
     format: 'square',
     imagePresentation: 'contain-dark',
   },
@@ -160,13 +436,37 @@ export const PROJECTS: Project[] = [
     id: 'dona-arepa',
     index: '10',
     title: 'Doña Arepa',
+    client: {
+      es: 'Doña Arepa — Gastronomía Venezolana',
+      en: 'Doña Arepa — Venezuelan Food Brand',
+    },
     category: 'grafico',
-    categoryLabel: 'Diseño gráfico',
-    location: 'Argentina',
-    description:
-      'Piezas para redes sociales de este emprendimiento de comida venezolana en Argentina.',
+    categoryLabel: { es: 'Diseño gráfico', en: 'Graphic Design' },
+    location: { es: 'Argentina', en: 'Argentina' },
+    periodLabel: { es: 'Redes Sociales', en: 'Social Media' },
+    role: {
+      es: 'Diseño Gráfico & Campañas para Redes',
+      en: 'Graphic Design & Social Campaigns',
+    },
+    summary: {
+      es: 'Serie de piezas gráficas para redes sociales de este emprendimiento de comida venezolana en Argentina, con foco en apetito visual y ofertas directas.',
+      en: 'Social media visual series for a Venezuelan food venture in Argentina, combining appetizing product framing with clear promotional calls to action.',
+    },
+    deliverables: [
+      {
+        es: 'Piezas de feed y promos para Instagram y Facebook',
+        en: 'Feed creatives and promotional graphics for Instagram & Facebook',
+      },
+      {
+        es: 'Coherencia cromática y tipográfica de marca',
+        en: 'Consistent brand color and typographic system',
+      },
+    ],
     image: '/assets/donaarepa.jpg',
-    imageAlt: 'Identidad de marca de Doña Arepa',
+    imageAlt: {
+      es: 'Pieza gráfica de Doña Arepa',
+      en: 'Doña Arepa graphic asset',
+    },
     format: 'square',
     imagePresentation: 'cover-center',
   },
@@ -174,71 +474,458 @@ export const PROJECTS: Project[] = [
     id: 'cicco-dental',
     index: '11',
     title: 'Cicco Dental Service',
+    client: {
+      es: 'Cicco Dental Service — Clínica Odontológica',
+      en: 'Cicco Dental Service — Dental Clinic',
+    },
     category: 'grafico',
-    categoryLabel: 'Diseño gráfico',
-    location: 'Venezuela',
-    description:
-      'Serie de publicaciones educativas para redes sociales de una clínica odontológica.',
+    categoryLabel: { es: 'Diseño gráfico', en: 'Graphic Design' },
+    location: { es: 'Venezuela', en: 'Venezuela' },
+    periodLabel: { es: 'Redes Sociales', en: 'Social Media' },
+    role: {
+      es: 'Comunicación Visual & Publicaciones Educativas',
+      en: 'Visual Communication & Educational Posts',
+    },
+    summary: {
+      es: 'Serie de publicaciones educativas y de prevención para redes sociales de una clínica odontológica, priorizando claridad informativa y cercanía con pacientes.',
+      en: 'Educational and preventive social media post series for a dental clinic, prioritizing clean visual hierarchy and approachable patient communication.',
+    },
+    deliverables: [
+      {
+        es: 'Plantillas editoriales para contenido educativo de salud dental',
+        en: 'Editorial templates for patient-facing dental education',
+      },
+      {
+        es: 'Sistema limpio de iconografía y jerarquía tipográfica',
+        en: 'Clean iconography and typographic hierarchy system',
+      },
+    ],
     image: '/assets/cicco.jpg',
-    imageAlt: 'Piezas de redes sociales de Cicco Dental Service',
+    imageAlt: {
+      es: 'Piezas de redes sociales de Cicco Dental Service',
+      en: 'Cicco Dental Service social media creatives',
+    },
     format: 'square',
     imagePresentation: 'cover-center',
   },
   {
     id: 'abge',
     index: '12',
-    title: 'ABGE',
+    title: 'ABGE Brasil',
+    client: {
+      es: 'Associação Brasileira de Geologia de Engenharia e Ambiental',
+      en: 'Brazilian Association of Engineering & Environmental Geology (ABGE)',
+    },
     category: 'web',
-    categoryLabel: 'Desarrollo web',
-    location: 'Brasil',
-    description:
-      'Sitio web corporativo y tienda online para la Asociación Brasileña de Geología de Ingeniería y Ambiental.',
+    categoryLabel: { es: 'Desarrollo web', en: 'Web Development' },
+    location: { es: 'Brasil · TECH4Web', en: 'Brazil · TECH4Web' },
+    periodLabel: { es: 'Archivo 2018', en: 'Archive 2018' },
+    role: {
+      es: 'Desarrollo Web Corporativo & Tienda Online',
+      en: 'Corporate Web Development & Online Store',
+    },
+    summary: {
+      es: 'Portal institucional y tienda editorial desarrollado junto a TECH4Web para la asociación brasileña de geología de ingeniería, integrando difusión del congreso nacional (CBGE), noticias y venta online de publicaciones técnicas.',
+      en: 'Institutional portal and technical bookstore built with TECH4Web for Brazil’s engineering geology association, integrating national congress coverage (CBGE), membership onboarding, and online book sales.',
+    },
+    deliverables: [
+      {
+        es: 'Portal institucional con agenda de congresos y captación de asociados',
+        en: 'Institutional portal with congress agenda and member onboarding',
+      },
+      {
+        es: 'Tienda online de publicaciones técnicas (Loja da ABGE)',
+        en: 'Technical publications e-commerce store (Loja da ABGE)',
+      },
+      {
+        es: 'Arquitectura de información para gran volumen de contenido técnico',
+        en: 'Information architecture for dense technical content',
+      },
+    ],
     image: '/assets/abge.jpg',
-    imageAlt: 'Sitio web de ABGE Brasil',
+    imageAlt: {
+      es: 'Vista de escritorio del portal institucional y tienda de ABGE Brasil',
+      en: 'Desktop view of ABGE Brasil institutional portal and store',
+    },
     format: 'web',
     imagePresentation: 'cover-top',
     externalUrl: 'https://web.archive.org/web/20180506081400/http://www.abge.org.br/site',
-    externalLabel: 'Ver captura de archivo (2018)',
+    externalLabel: {
+      es: 'Ver versión original (Internet Archive 2018)',
+      en: 'View original build (Internet Archive 2018)',
+    },
     externalBadge: 'Archive 2018',
+    externalKind: 'archive',
+    externalNote: {
+      es: 'Versión original diseñada y desarrollada por mí en TECH4Web, preservada en Internet Archive (el sitio actual fue rediseñado posteriormente).',
+      en: 'Original version built by me at TECH4Web, preserved on Internet Archive (the live site was later redesigned).',
+    },
   },
   {
     id: 'shopping-aloserralheiro',
     index: '13',
     title: 'Shopping Aloserralheiro',
+    client: {
+      es: 'Aloserralheiro — Marketplace de Herrería y Aluminio',
+      en: 'Aloserralheiro — Metalwork & Aluminum Marketplace',
+    },
     category: 'web',
-    categoryLabel: 'Desarrollo web',
-    location: 'Brasil',
-    description:
-      'Tienda online multi-marca para la empresa brasileña Aloserralheiro.',
+    categoryLabel: { es: 'Desarrollo web', en: 'Web Development' },
+    location: { es: 'Brasil · TECH4Web', en: 'Brazil · TECH4Web' },
+    periodLabel: { es: 'Archivo 2018', en: 'Archive 2018' },
+    role: {
+      es: 'Desarrollo Web E-Commerce Multi-Tienda',
+      en: 'Multi-Vendor E-Commerce Development',
+    },
+    summary: {
+      es: 'Plataforma e-commerce multi-tienda orientada al sector de herrería y aluminio en Brasil, estructurada con navegación por filtros técnicos (tipología, rango de precio, marcas, medidas y líneas de producto).',
+      en: 'Multi-vendor e-commerce platform built for Brazil’s aluminum and metalwork sector, structured around technical faceted filtering by typology, price range, brand, measurement, and product line.',
+    },
+    deliverables: [
+      {
+        es: 'Interfaz e-commerce multi-tienda orientada a compra B2B y minorista',
+        en: 'Multi-vendor storefront UI for B2B and retail buyers',
+      },
+      {
+        es: 'Barra lateral de filtros técnicos por tipología, precio, marca y medida',
+        en: 'Faceted technical filter sidebar by typology, price, brand & sizing',
+      },
+      {
+        es: 'Grilla de catálogo clara con fichas de SKU y productos destacados',
+        en: 'Clean SKU catalog grid with featured product highlights',
+      },
+    ],
     image: '/assets/aloserralheiro.jpg',
-    imageAlt: 'Tienda online de Shopping Aloserralheiro',
+    imageAlt: {
+      es: 'Catálogo multi-tienda y filtros técnicos de Shopping Aloserralheiro',
+      en: 'Multi-vendor catalog and technical filters for Shopping Aloserralheiro',
+    },
     format: 'web',
     imagePresentation: 'cover-top',
     externalUrl: 'https://web.archive.org/web/20180109001105/https://aloserralheiro.com.br/',
-    externalLabel: 'Ver captura de archivo (2018)',
+    externalLabel: {
+      es: 'Ver versión original (Internet Archive 2018)',
+      en: 'View original build (Internet Archive 2018)',
+    },
     externalBadge: 'Archive 2018',
+    externalKind: 'archive',
+    externalNote: {
+      es: 'Captura histórica de la tienda original desarrollada por mí en TECH4Web, conservada en Internet Archive.',
+      en: 'Historical snapshot of the original store built by me at TECH4Web, archived on Internet Archive.',
+    },
   },
 ];
 
-export const SKILLS = [
-  { area: 'Diseño gráfico', detail: 'Illustrator, Photoshop' },
-  { area: 'Desarrollo web', detail: 'Dreamweaver, HTML/CSS' },
-  { area: 'Motion', detail: 'After Effects' },
-  { area: 'Idiomas', detail: 'Español, inglés, italiano' },
+export const METRICS: { value: Localized; label: Localized }[] = [
+  {
+    value: { es: '15+ años', en: '15+ yrs' },
+    label: {
+      es: 'Trayectoria en diseño, web y operación digital (2010–Hoy)',
+      en: 'Track record across design, web, and digital ops (2010–Present)',
+    },
+  },
+  {
+    value: { es: '5 países', en: '5 countries' },
+    label: {
+      es: 'Clientes y equipos en Argentina, Brasil, Chile, Colombia y Venezuela',
+      en: 'Clients and remote teams in Argentina, Brazil, Chile, Colombia & Venezuela',
+    },
+  },
+  {
+    value: { es: '2020–Hoy', en: '2020–Now' },
+    label: {
+      es: 'Operación comercial remota en inglés y CRM en sym.team',
+      en: 'Remote English commercial operations & CRM at sym.team',
+    },
+  },
+  {
+    value: { es: '3 idiomas', en: '3 languages' },
+    label: {
+      es: 'Español nativo · Inglés escrito/técnico (95% diario) · Italiano',
+      en: 'Native Spanish · Fluent written/technical English · Italian',
+    },
+  },
+];
+
+export interface ExperienceItem {
+  id: string;
+  period: Localized;
+  role: Localized;
+  organization: string;
+  location: Localized;
+  summary: Localized;
+  highlights: Localized[];
+}
+
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    id: 'sym-team',
+    period: { es: 'Oct. 2020 – Presente', en: 'Oct 2020 – Present' },
+    role: {
+      es: 'Especialista en Ventas Digitales, Copywriting & Operaciones CRM',
+      en: 'Digital Sales, Copywriting & CRM Operations Specialist',
+    },
+    organization: 'sym.team',
+    location: { es: 'Colombia · Remoto', en: 'Colombia · Remote' },
+    summary: {
+      es: 'Operación comercial diaria en entorno digital internacional con comunicación escrita 95% en inglés, orientada a conversión, retención de cuentas, guiones comerciales y gestión operativa en Infloww CRM.',
+      en: 'Daily remote commercial operations in an international digital environment with 95% written English communication, focused on conversion, account retention, sales scripts, and Infloww CRM workflows.',
+    },
+    highlights: [
+      {
+        es: 'Dominio completo de Infloww CRM para seguimiento operativo, organización de cuentas y flujos comerciales.',
+        en: 'Full command of Infloww CRM for operational tracking, account management, and sales workflows.',
+      },
+      {
+        es: 'Redacción y optimización de guiones de venta y mensajería enfocados en retención y cierre.',
+        en: 'Creation and optimization of sales scripts and chat messaging built for retention and closing.',
+      },
+      {
+        es: 'Trabajo remoto continuo en inglés escrito con equipos distribuidos de alto ritmo.',
+        en: 'Continuous remote collaboration in written English with fast-paced distributed teams.',
+      },
+    ],
+  },
+  {
+    id: 'qwerty',
+    period: { es: '2010 – Presente', en: '2010 – Present' },
+    role: {
+      es: 'Fundador, Diseñador Gráfico & Desarrollador Web Independiente',
+      en: 'Founder, Independent Graphic Designer & Web Developer',
+    },
+    organization: 'Qwerty · Estudio Digital',
+    location: {
+      es: 'Argentina, Venezuela y Chile · Remoto',
+      en: 'Argentina, Venezuela & Chile · Remote',
+    },
+    summary: {
+      es: 'Dirección y ejecución integral de sistemas gráficos, campañas para redes sociales, sitios web corporativos e identidades de marca para empresas industriales, estudios profesionales, hospitalidad y gastronomía.',
+      en: 'End-to-end visual direction, social media campaigns, corporate websites, and brand identities for industrial firms, legal practices, hospitality, and food businesses.',
+    },
+    highlights: [
+      {
+        es: 'Campañas recientes en Bahía Blanca, Argentina: sistema visual y piezas comerciales para Grupo MATJER (pintura industrial y civil) y Ezequiel Cortés (estudio jurídico laboral).',
+        en: 'Recent campaigns in Bahía Blanca, Argentina: visual systems and commercial assets for Grupo MATJER (industrial & architectural painting) and Ezequiel Cortés (labor law practice).',
+      },
+      {
+        es: 'Desarrollo de sitios corporativos y marcas como Sound of Muzak, ION FIT, Hotel Los Bordones, Cicco Dental Service, Ferrecumaná, Arepas Cochiporki y Empanadinsky (Chile).',
+        en: 'Websites and brand systems for Sound of Muzak, ION FIT, Hotel Los Bordones, Cicco Dental Service, Ferrecumaná, Arepas Cochiporki, and Empanadinsky (Chile).',
+      },
+    ],
+  },
+  {
+    id: 'tech4web',
+    period: { es: '2016 – 2019', en: '2016 – 2019' },
+    role: {
+      es: 'Desarrollador Web & Diseñador Gráfico',
+      en: 'Web Developer & Graphic Designer',
+    },
+    organization: 'TECH4Web',
+    location: { es: 'Brasil · Remoto', en: 'Brazil · Remote' },
+    summary: {
+      es: 'Desarrollo de sitios web corporativos, tiendas online B2B/B2C y piezas gráficas digitales para asociaciones y fabricantes del mercado brasileño.',
+      en: 'Built corporate websites, B2B/B2C online stores, and digital graphic assets for associations and industrial manufacturers in Brazil.',
+    },
+    highlights: [
+      {
+        es: 'Arquitectura y desarrollo de plataformas e-commerce y catálogos técnicos (ABGE Brasil, Shopping Aloserralheiro, RIMALE Brasil) verificables en Internet Archive.',
+        en: 'Architected and built e-commerce platforms and technical catalogs (ABGE Brasil, Shopping Aloserralheiro, RIMALE Brasil), verified via Internet Archive.',
+      },
+      {
+        es: 'Estandarización visual y soporte de diseño continuo para cuentas corporativas.',
+        en: 'Visual standardization and ongoing design support for recurring corporate clients.',
+      },
+    ],
+  },
+];
+
+export const EDUCATION = [
+  {
+    period: '2003 – 2010',
+    degree: {
+      es: 'Estudios Universitarios en Informática',
+      en: 'University Studies in Computer Science',
+    },
+    institution: 'Universidad de Oriente (UDO Sucre)',
+  },
+] as const;
+
+export const SKILL_GROUPS: { id: string; title: Localized; items: Localized[] }[] = [
+  {
+    id: 'design',
+    title: { es: 'Diseño Gráfico & UI', en: 'Graphic Design & UI' },
+    items: [
+      { es: 'Adobe Illustrator y Adobe Photoshop', en: 'Adobe Illustrator & Adobe Photoshop' },
+      { es: 'Figma — interfaces, sistemas y prototipos', en: 'Figma — interfaces, systems & prototypes' },
+      { es: 'Campañas visuales y dirección de redes sociales', en: 'Visual campaigns & social media art direction' },
+      { es: 'Logotipos, identidad visual y piezas comerciales', en: 'Logos, brand identity & commercial collateral' },
+    ],
+  },
+  {
+    id: 'web',
+    title: { es: 'Desarrollo Web & E-Commerce', en: 'Web Development & E-Commerce' },
+    items: [
+      { es: 'React, Vite, WordPress y sitios corporativos', en: 'React, Vite, WordPress & corporate websites' },
+      { es: 'Catálogos B2B y plataformas multi-tienda', en: 'B2B catalogs & multi-vendor platforms' },
+      { es: 'Diseño responsivo (móvil, tablet y escritorio)', en: 'Responsive layouts (mobile, tablet & desktop)' },
+      { es: 'HTML / CSS y optimización visual de conversión', en: 'HTML / CSS & conversion-focused UI polish' },
+    ],
+  },
+  {
+    id: 'ops',
+    title: { es: 'CRM, Ventas Digitales & IA', en: 'CRM, Digital Sales & AI' },
+    items: [
+      { es: 'Infloww CRM — dominio completo', en: 'Infloww CRM — full operational mastery' },
+      { es: 'Copywriting comercial y ventas digitales por chat', en: 'Conversion copywriting & chat-based digital sales' },
+      { es: 'Ingeniería de prompts e integración de IA', en: 'Prompt engineering & AI workflow integration' },
+      { es: 'Automatización y documentación operativa', en: 'Workflow automation & operational documentation' },
+    ],
+  },
+];
+
+export const LANGUAGES: { name: Localized; detail: Localized }[] = [
+  {
+    name: { es: 'Español', en: 'Spanish' },
+    detail: { es: 'Nativo', en: 'Native' },
+  },
+  {
+    name: { es: 'Inglés', en: 'English' },
+    detail: {
+      es: 'Escrito fluido (operación comercial diaria 95% en inglés) e inglés técnico sólido',
+      en: 'Fluent written (95% daily commercial operations) & strong technical English',
+    },
+  },
+  {
+    name: { es: 'Italiano', en: 'Italian' },
+    detail: { es: 'Dominio comunicativo', en: 'Conversational proficiency' },
+  },
+];
+
+export const ADDITIONAL_CLIENTS = [
+  'Piña Bistro (Buenos Aires)',
+  'Empanadinsky (Chile)',
+  'VenezuelaMedicapp',
+  'Mercadito Express Cumaná',
+  'Lollipop Design',
+  'Creme Caramel',
+  'Willians Graziani Fotografía',
+  'Manuco C.A.',
 ] as const;
 
 export const PROFILE = {
   name: 'Gian Spinali',
-  location: 'Cumaná, Venezuela',
-  status: 'Disponible · Remoto',
-  period: 'Proyectos seleccionados · 2010–2027',
-  headlineLead: 'Diseño gráfico y desarrollo web',
-  headlineEditorial:
-    '— diez años armando marcas, tiendas online y sitios corporativos en Venezuela, Brasil, Argentina y Chile.',
-  aboutParagraphs: [
-    'Soy diseñador y desarrollador web, formado en el Instituto Universitario de Tecnología de Cumaná (IUTC) en la especialidad de Informática. Entre 2010 y 2020 trabajé de forma freelance y como parte del equipo de TECH4Web, una agencia brasileña, diseñando identidades de marca y desarrollando sitios web y tiendas online para clientes en Venezuela, Brasil, Argentina y Chile.',
-    'Me interesa tanto la parte visual (branding, piezas para redes) como la técnica (maquetado y desarrollo de sitios). Actualmente busco sumar proyectos nuevos — si tenés algo en mente, escribime.',
-  ],
+  location: {
+    es: 'Cumaná, Venezuela · Trabajo Remoto',
+    en: 'Cumaná, Venezuela · Remote Worldwide',
+  },
+  status: {
+    es: 'Disponible · Remoto',
+    en: 'Available · Remote',
+  },
+  headlineLead: {
+    es: 'Diseño web, identidad visual y operaciones digitales',
+    en: 'Web design, brand identity, and digital operations',
+  },
+  headlineEditorial: {
+    es: '— 15+ años colaborando en remoto con marcas en Latinoamérica y el mundo.',
+    en: '— 15+ years collaborating remotely with brands across Latin America and worldwide.',
+  },
+  summary: {
+    es: 'Más de una década creando sitios web corporativos, tiendas online e identidades visuales para clientes en Argentina, Brasil, Chile y Venezuela, combinada con operación comercial remota diaria en inglés, copywriting de conversión, Infloww CRM e integración de herramientas de IA.',
+    en: 'Over a decade building corporate websites, e-commerce stores, and brand visual systems for clients across Argentina, Brazil, Chile, and Venezuela — combined with daily remote commercial operations in English, conversion copywriting, Infloww CRM, and AI workflow tools.',
+  },
   email: 'gianspinali86@gmail.com',
-  cvPath: '/cv.pdf',
+} as const;
+
+export const UI = {
+  nav: {
+    work: { es: 'Obra', en: 'Work' },
+    index: { es: 'Índice', en: 'Index' },
+    about: { es: 'Info & Contacto', en: 'Info & Contact' },
+    contactCta: { es: 'Hablemos', en: 'Get in touch' },
+    cvDisabledTitle: {
+      es: 'CV en actualización — próximamente',
+      en: 'CV being updated — coming soon',
+    },
+    cvSoon: { es: 'CV — Próximamente', en: 'CV — Coming soon' },
+  },
+  filters: {
+    all: { es: 'Todos', en: 'All' },
+    web: { es: 'Web', en: 'Web' },
+    branding: { es: 'Branding', en: 'Branding' },
+    grafico: { es: 'Gráfico', en: 'Graphic' },
+  },
+  gallery: {
+    inspect: { es: 'Ver caso', en: 'Inspect' },
+    hint: { es: 'Rueda o arrastra →', en: 'Scroll or drag →' },
+    viewIndex: { es: 'Ver índice', en: 'View index' },
+    prev: { es: 'Proyecto anterior', en: 'Previous project' },
+    next: { es: 'Proyecto siguiente', en: 'Next project' },
+    nextStepEyebrow: { es: 'SIGUIENTE PASO', en: 'NEXT STEP' },
+    nextStepTitle: {
+      es: '¿Tienes un proyecto o rol remoto en mente?',
+      en: 'Have a project or remote role in mind?',
+    },
+    nextStepBody: {
+      es: 'Revisa mi trayectoria completa en sym.team, Qwerty y TECH4Web, habilidades en CRM / diseño / web y contacto directo.',
+      en: 'Explore my full track record across sym.team, Qwerty, and TECH4Web, CRM / design / web skills, and direct contact.',
+    },
+    nextStepCta: {
+      es: 'Ver Info, Trayectoria y Contacto',
+      en: 'View Info, Experience & Contact',
+    },
+  },
+  index: {
+    heading: { es: 'Índice de proyectos', en: 'Project index' },
+    colMeta: { es: 'Disciplina · Ubicación', en: 'Discipline · Location' },
+  },
+  modal: {
+    client: { es: 'Cliente', en: 'Client' },
+    role: { es: 'Rol desempeñado', en: 'Role' },
+    overview: { es: 'Resumen', en: 'Overview' },
+    deliverables: { es: 'Entregables', en: 'Deliverables' },
+    close: { es: 'Cerrar vista', en: 'Close modal' },
+    liveSiteChip: { es: 'Sitio en vivo', en: 'Live site' },
+    liveRedesignedChip: { es: 'Sitio actual', en: 'Live domain' },
+    keyboardHint: {
+      es: 'Usa las flechas ← → para recorrer el portafolio o Esc para cerrar.',
+      en: 'Use ← → arrow keys to browse projects or Esc to close.',
+    },
+  },
+  about: {
+    profileEyebrow: { es: '01 / PERFIL', en: '01 / PROFILE' },
+    expEyebrow: { es: '02 / TRAYECTORIA', en: '02 / EXPERIENCE' },
+    expTitle: {
+      es: 'Continuidad remota entre diseño, web y operación comercial',
+      en: 'Remote continuity across design, web, and commercial operations',
+    },
+    expSub: {
+      es: 'Más de una década colaborando a distancia con agencias, marcas y equipos en Colombia, Brasil, Argentina, Chile y Venezuela.',
+      en: 'Over a decade collaborating remotely with agencies, founders, and distributed teams across Colombia, Brazil, Argentina, Chile, and Venezuela.',
+    },
+    education: { es: 'Formación académica', en: 'Education' },
+    additionalClients: {
+      es: 'Otros clientes y colaboraciones',
+      en: 'Additional clients & collaborations',
+    },
+    skillsEyebrow: { es: '03 / HABILIDADES & IDIOMAS', en: '03 / SKILLS & LANGUAGES' },
+    languagesTitle: { es: 'Idiomas', en: 'Languages' },
+    languagesSub: {
+      es: 'Comunicación comercial diaria en inglés escrito y documentación técnica.',
+      en: 'Daily commercial operations in written English plus technical documentation.',
+    },
+    contactEyebrow: { es: '04 / CONTACTO', en: '04 / CONTACT' },
+    contactTitle: { es: 'Hablemos', en: 'Let’s talk' },
+    contactSub: {
+      es: 'Disponible para sumarme a equipos remotos (operaciones digitales, CRM, diseño o web) y para proyectos puntuales de identidad visual, campañas o desarrollo web.',
+      en: 'Available for remote roles (digital operations, CRM, design, or web) and select freelance engagements in brand identity, campaigns, or web development.',
+    },
+    emailBtn: { es: 'Enviar correo', en: 'Send email' },
+    copy: { es: 'Copiar correo', en: 'Copy email' },
+    copied: { es: 'Copiado', en: 'Copied' },
+    footerNote: {
+      es: '© 2026 Gian Spinali · Cumaná, Venezuela · Trabajo Remoto',
+      en: '© 2026 Gian Spinali · Cumaná, Venezuela · Remote Worldwide',
+    },
+  },
 } as const;
