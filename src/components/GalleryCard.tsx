@@ -37,24 +37,18 @@ export const GalleryCard = memo(function GalleryCard({
   const imgClass = isCover
     ? `w-full h-full object-cover ${
         project.imagePresentation === 'cover-top' ? 'object-top' : 'object-center'
-      } transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [transform:translate3d(var(--parallax-x,0px),0,0)_scale(1.06)] group-hover:[transform:translate3d(var(--parallax-x,0px),0,0)_scale(1.1)]`
-    : 'w-full h-full object-contain p-7 sm:p-9 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]';
+      } transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]`
+    : 'w-full h-full object-contain p-7 sm:p-9 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]';
 
   const formattedNum = String(displayIndex + 1).padStart(2, '0');
 
   return (
     <motion.article
-      layout="position"
       data-gallery-card
-      initial={{ opacity: 0, y: 18, scale: 0.98 }}
+      initial={false}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 10, scale: 0.97 }}
-      transition={{
-        layout: { type: 'spring', stiffness: 320, damping: 32 },
-        opacity: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
-        y: { type: 'spring', stiffness: 280, damping: 28 },
-        scale: { duration: 0.3 },
-      }}
+      exit={{ opacity: 0, scale: 0.98 }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
       className={`snap-start shrink-0 flex flex-col self-center ${formatClass}`}
     >
       {/* Uniform-height image plate — ALL cards share the exact same top & bottom edge */}
@@ -69,12 +63,11 @@ export const GalleryCard = memo(function GalleryCard({
         }`}
       >
         <img
-          data-parallax-img={isCover ? 'true' : undefined}
           src={project.image}
           alt={t(project.imageAlt, lang)}
           draggable={false}
           loading={displayIndex < 4 ? 'eager' : 'lazy'}
-          decoding="async"
+          decoding={displayIndex < 4 ? 'sync' : 'async'}
           className={imgClass}
         />
 

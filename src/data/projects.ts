@@ -204,14 +204,14 @@ export const PROJECTS: Project[] = [
         en: 'Creative supervision, visual innovation & pre-publication quality control',
       },
     ],
-    image: '/assets/ezequiel-1.jpg.png',
+    image: '/assets/ezequiel-1.webp',
     imageAlt: {
       es: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
       en: 'Carousel cover for Ezequiel Cortés: Starting a labor claim?',
     },
     galleryImages: [
       {
-        src: '/assets/ezequiel-1.jpg.png',
+        src: '/assets/ezequiel-1.webp',
         alt: {
           es: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
           en: 'Carousel cover for Ezequiel Cortés: Starting a labor claim?',
@@ -222,7 +222,7 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        src: '/assets/ezequiel-2.jpg.png',
+        src: '/assets/ezequiel-2.png',
         alt: {
           es: 'Pieza editorial con retrato de Ezequiel Cortés: Cada caso tiene su camino',
           en: 'Editorial portrait piece for Ezequiel Cortés: Every case has its path',
@@ -233,7 +233,7 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        src: '/assets/ezequiel-3.jpg.png',
+        src: '/assets/ezequiel-3.webp',
         alt: {
           es: 'Publicación de Ezequiel Cortés: Mi consejo, tratar de conciliar',
           en: 'Post for Ezequiel Cortés: My advice, try to mediate',
@@ -281,14 +281,14 @@ export const PROJECTS: Project[] = [
         en: 'Print menu layout and social media brand assets',
       },
     ],
-    image: '/assets/pina-flyer.png',
+    image: '/assets/pina-flyer.webp',
     imageAlt: {
       es: 'Folleto promocional ilustrado y logotipo de Piña Bistro en Buenos Aires',
       en: 'Illustrated promotional flyer and logo for Piña Bistro in Buenos Aires',
     },
     galleryImages: [
       {
-        src: '/assets/pina-flyer.png',
+        src: '/assets/pina-flyer.webp',
         alt: {
           es: 'Folleto promocional ilustrado y logotipo de Piña Bistro en Buenos Aires',
           en: 'Illustrated promotional flyer and logo for Piña Bistro in Buenos Aires',

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Check, Copy, Download, Mail, MessageCircle } from 'lucide-react';
+import { Check, Copy, Mail, MessageCircle } from 'lucide-react';
 import {
   ADDITIONAL_CLIENTS,
   EDUCATION,
@@ -133,7 +133,7 @@ export function AboutView({ lang, onBackToWork }: AboutViewProps) {
             </div>
 
             {/* Action buttons */}
-            <div className="space-y-2.5 pt-1">
+            <div className="pt-1">
               <div className="grid grid-cols-2 gap-2.5">
                 <a
                   href={`https://wa.me/${PROFILE.phoneRaw}`}
@@ -152,16 +152,6 @@ export function AboutView({ lang, onBackToWork }: AboutViewProps) {
                   <span>{t(UI.about.emailBtn, lang)}</span>
                 </a>
               </div>
-
-              <button
-                type="button"
-                disabled
-                title={t(UI.nav.cvDisabledTitle, lang)}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium text-[#68645C] bg-[#EAE8E1]/60 border border-[#DFDDD6] opacity-70 cursor-not-allowed"
-              >
-                <Download className="w-3.5 h-3.5 text-[#68645C]" aria-hidden="true" />
-                <span>{t(UI.nav.cvSoon, lang)}</span>
-              </button>
             </div>
           </aside>
         </div>

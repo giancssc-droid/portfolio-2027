@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   PROFILE,
   PROJECTS,
@@ -127,10 +127,6 @@ export default function App() {
             >
               {PROFILE.name}
             </button>
-            <span className="hidden xl:inline-flex items-center gap-2 font-eyebrow text-[11px] uppercase tracking-[0.06em] text-[#68645C] pl-4 border-l border-[#DFDDD6] whitespace-nowrap">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#006AFF]" />
-              <span>{t(PROFILE.status, lang)}</span>
-            </span>
           </div>
 
           <nav
@@ -211,17 +207,6 @@ export default function App() {
 
             <button
               type="button"
-              disabled
-              title={t(UI.nav.cvDisabledTitle, lang)}
-              aria-label={t(UI.nav.cvDisabledTitle, lang)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#68645C] border border-[#DFDDD6] bg-[#EAE8E1]/50 opacity-65 cursor-not-allowed whitespace-nowrap"
-            >
-              <Download className="w-3.5 h-3.5 text-[#68645C]" aria-hidden="true" />
-              <span>CV</span>
-            </button>
-
-            <button
-              type="button"
               onClick={() => setView('sobre-mi')}
               className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#FAF9F6] bg-[#111110] hover:bg-[#006AFF] px-3.5 py-1.5 transition-colors whitespace-nowrap cursor-pointer"
             >
@@ -272,7 +257,7 @@ export default function App() {
             </div>
           }
         >
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             {view === 'obra' ? (
               <motion.div
                 key="view-obra"
@@ -371,15 +356,6 @@ export default function App() {
                         >
                           <span>{t(UI.gallery.nextStepCta, lang)}</span>
                           <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          disabled
-                          title={t(UI.nav.cvDisabledTitle, lang)}
-                          className="inline-flex items-center justify-between px-4 py-2.5 text-xs font-medium text-[#68645C] bg-[#EAE8E1]/50 border border-[#DFDDD6] opacity-65 cursor-not-allowed"
-                        >
-                          <span>{t(UI.nav.cvSoon, lang)}</span>
-                          <Download className="w-4 h-4 text-[#68645C]" aria-hidden="true" />
                         </button>
                       </div>
                     </div>
