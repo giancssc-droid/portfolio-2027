@@ -250,10 +250,10 @@ export const PROJECTS: Project[] = [
   {
     id: 'pina-bistro',
     index: '04',
-    title: 'Piña Bistro',
+    title: 'Pina Bistro',
     client: {
-      es: 'Piña Bistro — Venezuelan Street Food',
-      en: 'Piña Bistro — Venezuelan Street Food',
+      es: 'Pina Bistro — Venezuelan Street Food',
+      en: 'Pina Bistro — Venezuelan Street Food',
     },
     category: 'branding',
     categoryLabel: { es: 'Branding', en: 'Branding' },
@@ -283,15 +283,15 @@ export const PROJECTS: Project[] = [
     ],
     image: '/assets/pina-flyer.webp',
     imageAlt: {
-      es: 'Folleto promocional ilustrado y logotipo de Piña Bistro en Buenos Aires',
-      en: 'Illustrated promotional flyer and logo for Piña Bistro in Buenos Aires',
+      es: 'Folleto promocional ilustrado y logotipo de Pina Bistro en Buenos Aires',
+      en: 'Illustrated promotional flyer and logo for Pina Bistro in Buenos Aires',
     },
     galleryImages: [
       {
         src: '/assets/pina-flyer.webp',
         alt: {
-          es: 'Folleto promocional ilustrado y logotipo de Piña Bistro en Buenos Aires',
-          en: 'Illustrated promotional flyer and logo for Piña Bistro in Buenos Aires',
+          es: 'Folleto promocional ilustrado y logotipo de Pina Bistro en Buenos Aires',
+          en: 'Illustrated promotional flyer and logo for Pina Bistro in Buenos Aires',
         },
         caption: {
           es: 'Folleto promocional impreso con ilustración original y cupón',
@@ -301,8 +301,8 @@ export const PROJECTS: Project[] = [
       {
         src: '/assets/pina-logo.jpg',
         alt: {
-          es: 'Logotipo emblema en alta resolución de Piña Bistro',
-          en: 'High-resolution badge logo for Piña Bistro',
+          es: 'Logotipo emblema en alta resolución de Pina Bistro',
+          en: 'High-resolution badge logo for Pina Bistro',
         },
         caption: {
           es: 'Logotipo principal en versión emblema',
@@ -312,8 +312,8 @@ export const PROJECTS: Project[] = [
       {
         src: '/assets/pina-menu.jpg',
         alt: {
-          es: 'Diseño de menú impreso para Piña Bistro',
-          en: 'Print menu design for Piña Bistro',
+          es: 'Diseño de menú impreso para Pina Bistro',
+          en: 'Print menu design for Pina Bistro',
         },
         caption: {
           es: 'Diseño de carta/menú impreso para el local',
@@ -862,8 +862,8 @@ export const EXPERIENCE: ExperienceItem[] = [
         en: 'Recent campaigns in Bahía Blanca, Argentina: visual systems and commercial assets for Grupo MATJER (industrial & architectural painting) and Ezequiel Cortés (labor law practice).',
       },
       {
-        es: 'Desarrollo de sitios corporativos y marcas como Sound of Muzak, ION FIT, Hotel Los Bordones, Piña Bistro (Buenos Aires), Cicco Dental Services, Ferrecumaná, Arepas Cochiporki y Empanadinsky (Chile).',
-        en: 'Websites and brand systems for Sound of Muzak, ION FIT, Hotel Los Bordones, Piña Bistro (Buenos Aires), Cicco Dental Services, Ferrecumaná, Arepas Cochiporki, and Empanadinsky (Chile).',
+        es: 'Desarrollo de sitios corporativos y marcas como Sound of Muzak, ION FIT, Hotel Los Bordones, Pina Bistro (Buenos Aires), Cicco Dental Services, Ferrecumaná, Arepas Cochiporki y Empanadinsky (Chile).',
+        en: 'Websites and brand systems for Sound of Muzak, ION FIT, Hotel Los Bordones, Pina Bistro (Buenos Aires), Cicco Dental Services, Ferrecumaná, Arepas Cochiporki, and Empanadinsky (Chile).',
       },
     ],
   },
