@@ -81,7 +81,7 @@ export function ProjectModal({
             {/* Top bar */}
             <div className="px-5 sm:px-7 py-3.5 border-b border-[#DFDDD6] flex items-center justify-between gap-4 shrink-0 bg-[#FAF9F6]">
               <div className="min-w-0">
-                <div className="font-eyebrow flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] uppercase tracking-[0.07em] text-[#68645C]">
+                <div className="font-eyebrow flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] uppercase tracking-[0.05em] text-[#535049]">
                   <span className="font-medium text-[#006AFF] tabular-nums">
                     {String(currentIndex + 1).padStart(2, '0')} /{' '}
                     {String(projects.length).padStart(2, '0')}
@@ -157,7 +157,7 @@ export function ProjectModal({
                             className="w-full h-auto block mx-auto"
                           />
                           {item.caption ? (
-                            <figcaption className="px-3.5 py-2 border-t border-[#DFDDD6] font-eyebrow text-[11px] text-[#68645C]">
+                            <figcaption className="px-3.5 py-2 border-t border-[#DFDDD6] font-eyebrow text-[12px] text-[#535049]">
                               {t(item.caption, lang)}
                             </figcaption>
                           ) : null}
@@ -191,39 +191,39 @@ export function ProjectModal({
                 <aside className="lg:col-span-4 bg-[#FAF9F6] border-t lg:border-t-0 lg:border-l border-[#DFDDD6] p-5 sm:p-6 flex flex-col justify-between gap-6">
                   <div className="space-y-4">
                     <div>
-                      <p className="font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#68645C]">
+                      <p className="font-eyebrow text-[11.5px] uppercase tracking-[0.05em] text-[#535049]">
                         {t(UI.modal.client, lang)}
                       </p>
-                      <p className="text-sm font-medium text-[#111110] mt-1">
+                      <p className="text-[15.5px] font-medium text-[#111110] mt-1">
                         {t(project.client, lang)}
                       </p>
                     </div>
 
                     <div>
-                      <p className="font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#68645C]">
+                      <p className="font-eyebrow text-[11.5px] uppercase tracking-[0.05em] text-[#535049]">
                         {t(UI.modal.role, lang)}
                       </p>
-                      <p className="font-editorial italic text-[17px] text-[#111110] mt-0.5 leading-snug">
+                      <p className="font-editorial italic text-[19px] text-[#111110] mt-0.5 leading-snug">
                         {t(project.role, lang)}
                       </p>
                     </div>
 
                     <div className="pt-4 border-t border-[#DFDDD6]">
-                      <p className="font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#68645C] mb-1.5">
+                      <p className="font-eyebrow text-[11.5px] uppercase tracking-[0.05em] text-[#535049] mb-1.5">
                         {t(UI.modal.overview, lang)}
                       </p>
-                      <p className="text-sm text-[#474540] leading-relaxed">
+                      <p className="text-[15px] text-[#33312D] leading-[1.6]">
                         {t(project.summary, lang)}
                       </p>
                     </div>
 
                     <div className="pt-4 border-t border-[#DFDDD6]">
-                      <p className="font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#68645C] mb-2">
+                      <p className="font-eyebrow text-[11.5px] uppercase tracking-[0.05em] text-[#535049] mb-2">
                         {t(UI.modal.deliverables, lang)}
                       </p>
-                      <ul className="space-y-1.5 text-sm text-[#474540]">
+                      <ul className="space-y-2 text-[14.5px] text-[#33312D]">
                         {project.deliverables.map((item) => (
-                          <li key={item.es} className="flex items-start gap-2.5 leading-snug">
+                          <li key={item.es} className="flex items-start gap-2.5 leading-[1.45]">
                             <span className="text-[#006AFF] font-semibold select-none">—</span>
                             <span>{t(item, lang)}</span>
                           </li>
@@ -233,13 +233,13 @@ export function ProjectModal({
 
                     {project.externalUrl ? (
                       <div className="p-4 bg-[#F3F2EE] border border-[#DFDDD6] space-y-2.5">
-                        <div className="flex items-center gap-2 text-xs font-medium text-[#006AFF]">
+                        <div className="flex items-center gap-2 text-[12px] font-medium text-[#006AFF]">
                           {project.externalKind === 'archive' ? (
                             <Archive className="w-4 h-4 shrink-0" aria-hidden="true" />
                           ) : (
                             <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
                           )}
-                          <span className="font-eyebrow uppercase tracking-[0.06em]">
+                          <span className="font-eyebrow uppercase tracking-[0.05em]">
                             {project.externalKind === 'archive'
                               ? 'Internet Archive · 2018'
                               : project.externalKind === 'live-redesigned'
@@ -248,7 +248,7 @@ export function ProjectModal({
                           </span>
                         </div>
                         {project.externalNote ? (
-                          <p className="text-xs text-[#474540] leading-relaxed">
+                          <p className="text-[13.5px] text-[#33312D] leading-relaxed">
                             {t(project.externalNote, lang)}
                           </p>
                         ) : null}
@@ -256,7 +256,7 @@ export function ProjectModal({
                           href={project.externalUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#FAF9F6] bg-[#111110] hover:bg-[#006AFF] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium text-[#FAF9F6] bg-[#111110] hover:bg-[#006AFF] transition-colors"
                         >
                           <span>
                             {project.externalLabel ? t(project.externalLabel, lang) : 'Visitar'}
@@ -267,7 +267,7 @@ export function ProjectModal({
                     ) : null}
                   </div>
 
-                  <p className="pt-4 border-t border-[#DFDDD6] font-eyebrow text-[11px] text-[#68645C]">
+                  <p className="pt-4 border-t border-[#DFDDD6] font-eyebrow text-[12px] text-[#535049]">
                     {t(UI.modal.keyboardHint, lang)}
                   </p>
                 </aside>

@@ -23,7 +23,7 @@ export function IndexView({ projects, lang, onSelect }: IndexViewProps) {
     >
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-10 items-start">
         <div>
-          <div className="flex items-baseline justify-between pb-3 border-b border-[#DFDDD6] font-eyebrow text-[11px] uppercase tracking-[0.07em] text-[#68645C]">
+          <div className="flex items-baseline justify-between pb-3 border-b border-[#DFDDD6] font-eyebrow text-[12px] uppercase tracking-[0.05em] text-[#535049]">
             <span>
               {t(UI.index.heading, lang)} ({String(projects.length).padStart(2, '0')})
             </span>
@@ -46,24 +46,24 @@ export function IndexView({ projects, lang, onSelect }: IndexViewProps) {
                   >
                     <div className="flex items-baseline gap-4 min-w-0">
                       <span
-                        className={`font-eyebrow text-[11px] tabular-nums shrink-0 ${
-                          isHighlighted ? 'text-[#006AFF]' : 'text-[#68645C]'
+                        className={`font-eyebrow text-[12px] tabular-nums shrink-0 ${
+                          isHighlighted ? 'text-[#006AFF]' : 'text-[#535049]'
                         }`}
                       >
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <div className="min-w-0">
-                        <span className="text-[15px] sm:text-base font-semibold tracking-[-0.02em] text-[#111110] block truncate">
+                        <span className="text-[16px] sm:text-[17px] font-semibold tracking-[-0.02em] text-[#111110] block truncate">
                           {project.title}
                         </span>
-                        <span className="font-editorial italic text-[14px] text-[#63605A] block truncate">
+                        <span className="font-editorial italic text-[16px] text-[#3F3D38] block truncate">
                           {t(project.role, lang)}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-4 shrink-0 font-eyebrow text-[11px] text-[#68645C]">
-                      <span className="hidden sm:inline uppercase tracking-[0.05em]">
+                    <div className="flex items-center gap-4 shrink-0 font-eyebrow text-[12px] text-[#535049]">
+                      <span className="hidden sm:inline uppercase tracking-[0.04em]">
                         {t(project.categoryLabel, lang)}
                       </span>
                       <span className="hidden md:inline text-[#C9C6BD]" aria-hidden="true">
@@ -71,7 +71,7 @@ export function IndexView({ projects, lang, onSelect }: IndexViewProps) {
                       </span>
                       <span>{t(project.location, lang)}</span>
                       <ArrowUpRight
-                        className={`w-3.5 h-3.5 transition-transform ${
+                        className={`w-4 h-4 transition-transform ${
                           isHighlighted ? 'text-[#006AFF] translate-x-0.5 -translate-y-0.5' : ''
                         }`}
                         aria-hidden="true"
@@ -114,7 +114,7 @@ export function IndexView({ projects, lang, onSelect }: IndexViewProps) {
                 }
               />
             </div>
-            <div className="mt-3 flex items-baseline justify-between font-eyebrow text-[11px] text-[#68645C]">
+            <div className="mt-3 flex items-baseline justify-between font-eyebrow text-[12px] text-[#535049]">
               <span className="text-[#111110] font-medium">{previewProject.title}</span>
               <span>{t(previewProject.location, lang)}</span>
             </div>

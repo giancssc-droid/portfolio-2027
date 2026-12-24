@@ -131,7 +131,7 @@ export default function App() {
 
           <nav
             aria-label={lang === 'es' ? 'Vistas del portafolio' : 'Portfolio views'}
-            className="hidden md:flex items-center gap-7 text-[13px] font-medium"
+            className="hidden md:flex items-center gap-7 text-[14px] font-medium"
           >
             {(
               [
@@ -148,12 +148,12 @@ export default function App() {
                   aria-current={active ? 'page' : undefined}
                   onClick={() => setView(item.id)}
                   className={`relative py-1 inline-flex items-baseline gap-1.5 transition-colors cursor-pointer ${
-                    active ? 'text-[#111110]' : 'text-[#68645C] hover:text-[#111110]'
+                    active ? 'text-[#111110]' : 'text-[#535049] hover:text-[#111110]'
                   }`}
                 >
                   <span>{item.label}</span>
                   {'count' in item ? (
-                    <span className="font-eyebrow text-[10px] tabular-nums text-[#006AFF]">
+                    <span className="font-eyebrow text-[11px] tabular-nums text-[#006AFF]">
                       {String(item.count).padStart(2, '0')}
                     </span>
                   ) : null}
@@ -172,7 +172,7 @@ export default function App() {
           <div className="flex items-center gap-3 sm:gap-3.5 shrink-0">
             {/* ES / EN Language Toggle */}
             <div
-              className="inline-flex items-center gap-1 font-eyebrow text-[11px] uppercase tracking-[0.06em]"
+              className="inline-flex items-center gap-1 font-eyebrow text-[12px] uppercase tracking-[0.05em]"
               role="group"
               aria-label={lang === 'es' ? 'Cambiar idioma' : 'Switch language'}
             >
@@ -183,7 +183,7 @@ export default function App() {
                 className={`px-1 py-0.5 cursor-pointer transition-colors ${
                   lang === 'es'
                     ? 'text-[#111110] font-medium underline underline-offset-4 decoration-[#006AFF]'
-                    : 'text-[#68645C] hover:text-[#111110]'
+                    : 'text-[#535049] hover:text-[#111110]'
                 }`}
               >
                 ES
@@ -198,7 +198,7 @@ export default function App() {
                 className={`px-1 py-0.5 cursor-pointer transition-colors ${
                   lang === 'en'
                     ? 'text-[#111110] font-medium underline underline-offset-4 decoration-[#006AFF]'
-                    : 'text-[#68645C] hover:text-[#111110]'
+                    : 'text-[#535049] hover:text-[#111110]'
                 }`}
               >
                 EN
@@ -208,7 +208,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setView('sobre-mi')}
-              className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#FAF9F6] bg-[#111110] hover:bg-[#006AFF] px-3.5 py-1.5 transition-colors whitespace-nowrap cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1 text-[13px] font-medium text-[#FAF9F6] bg-[#111110] hover:bg-[#006AFF] px-3.5 py-1.5 transition-colors whitespace-nowrap cursor-pointer"
             >
               <span>{t(UI.nav.contactCta, lang)}</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -231,8 +231,8 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setView(item.id)}
-                className={`text-xs font-medium py-2 relative cursor-pointer ${
-                  active ? 'text-[#111110]' : 'text-[#68645C]'
+                className={`text-[13px] font-medium py-2 relative cursor-pointer ${
+                  active ? 'text-[#111110]' : 'text-[#535049]'
                 }`}
               >
                 {item.label}
@@ -269,15 +269,15 @@ export default function App() {
               >
                 {/* Intro + Filter Tabs */}
                 <section className="px-5 sm:px-8 lg:px-10 pt-5 sm:pt-6 pb-2 sm:pb-3 flex flex-col lg:flex-row lg:items-end justify-between gap-4 shrink-0">
-                  <h1 className="text-[1.2rem] sm:text-[1.4rem] lg:text-[1.55rem] font-medium tracking-[-0.025em] leading-[1.28] text-[#111110] max-w-[46ch] text-balance">
+                  <h1 className="text-[1.25rem] sm:text-[1.45rem] lg:text-[1.6rem] font-medium tracking-[-0.025em] leading-[1.3] text-[#111110] max-w-[46ch] text-balance">
                     {t(PROFILE.headlineLead, lang)}{' '}
-                    <span className="font-editorial italic font-normal text-[#474540]">
+                    <span className="font-editorial italic font-normal text-[#33312D]">
                       {t(PROFILE.headlineEditorial, lang)}
                     </span>
                   </h1>
 
                   <div
-                    className="flex flex-wrap items-center gap-5 shrink-0 font-eyebrow text-[11px] uppercase tracking-[0.07em]"
+                    className="flex flex-wrap items-center gap-5 shrink-0 font-eyebrow text-[12px] uppercase tracking-[0.05em]"
                     role="tablist"
                     aria-label={lang === 'es' ? 'Filtrar proyectos' : 'Filter projects'}
                   >
@@ -291,13 +291,13 @@ export default function App() {
                           aria-selected={selected}
                           onClick={() => setFilter(id)}
                           className={`relative pb-1.5 inline-flex items-baseline gap-1.5 transition-colors cursor-pointer ${
-                            selected ? 'text-[#111110]' : 'text-[#68645C] hover:text-[#111110]'
+                            selected ? 'text-[#111110]' : 'text-[#535049] hover:text-[#111110]'
                           }`}
                         >
                           <span>{t(UI.filters[id], lang)}</span>
                           <span
                             className={`tabular-nums ${
-                              selected ? 'text-[#006AFF]' : 'text-[#68645C]'
+                              selected ? 'text-[#006AFF]' : 'text-[#535049]'
                             }`}
                           >
                             {String(counts[id]).padStart(2, '0')}
@@ -338,21 +338,21 @@ export default function App() {
                   {/* End-of-row editorial CTA card */}
                   <aside className="snap-center shrink-0 w-[78vw] sm:w-[340px] md:w-[360px] pr-6 sm:pr-10 pl-2 sm:pl-4 flex flex-col justify-center border-l border-[#DFDDD6] self-center gallery-plate-frame">
                     <div className="space-y-4 pl-6">
-                      <p className="font-eyebrow text-[11px] uppercase tracking-[0.08em] text-[#006AFF]">
+                      <p className="font-eyebrow text-[12px] uppercase tracking-[0.06em] text-[#006AFF]">
                         {String(filteredProjects.length + 1).padStart(2, '0')} /{' '}
                         {t(UI.gallery.nextStepEyebrow, lang)}
                       </p>
                       <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] leading-[1.15] text-[#111110]">
                         {t(UI.gallery.nextStepTitle, lang)}
                       </h2>
-                      <p className="text-sm text-[#474540] leading-relaxed">
+                      <p className="text-[15px] text-[#33312D] leading-relaxed">
                         {t(UI.gallery.nextStepBody, lang)}
                       </p>
                       <div className="pt-2 flex flex-col gap-2.5">
                         <button
                           type="button"
                           onClick={() => setView('sobre-mi')}
-                          className="inline-flex items-center justify-between px-4 py-2.5 text-xs font-medium text-[#FAF9F6] bg-[#111110] hover:bg-[#006AFF] transition-colors cursor-pointer"
+                          className="inline-flex items-center justify-between px-4 py-2.5 text-[13px] font-medium text-[#FAF9F6] bg-[#111110] hover:bg-[#006AFF] transition-colors cursor-pointer"
                         >
                           <span>{t(UI.gallery.nextStepCta, lang)}</span>
                           <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -365,9 +365,9 @@ export default function App() {
                 {/* Bottom Gallery Dock */}
                 <footer className="border-t border-[#DFDDD6] bg-[#F3F2EE] px-5 sm:px-8 lg:px-10 h-12 flex items-center justify-between gap-4 shrink-0">
                   <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-                    <span className="font-eyebrow text-[11px] tabular-nums text-[#111110]">
+                    <span className="font-eyebrow text-[12px] tabular-nums text-[#111110]">
                       {String(activeIndex + 1).padStart(2, '0')}{' '}
-                      <span className="text-[#68645C]">
+                      <span className="text-[#535049]">
                         / {String(filteredProjects.length).padStart(2, '0')}
                       </span>
                     </span>
@@ -405,7 +405,7 @@ export default function App() {
                   </div>
 
                   {activeProject ? (
-                    <div className="hidden md:flex items-center gap-2 min-w-0 font-eyebrow text-[11px] text-[#68645C] truncate">
+                    <div className="hidden md:flex items-center gap-2 min-w-0 font-eyebrow text-[12px] text-[#535049] truncate">
                       <span className="text-[#111110] font-medium truncate">
                         {activeProject.title}
                       </span>
@@ -414,7 +414,7 @@ export default function App() {
                     </div>
                   ) : null}
 
-                  <div className="flex items-center gap-4 font-eyebrow text-[11px] text-[#68645C] shrink-0">
+                  <div className="flex items-center gap-4 font-eyebrow text-[12px] text-[#535049] shrink-0">
                     <span className="hidden sm:inline">{t(UI.gallery.hint, lang)}</span>
                     <a
                       href={`mailto:${PROFILE.email}`}

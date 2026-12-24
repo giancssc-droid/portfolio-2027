@@ -774,29 +774,29 @@ export const METRICS: { value: Localized; label: Localized }[] = [
   {
     value: { es: '15+ años', en: '15+ yrs' },
     label: {
-      es: 'Trayectoria en diseño, web y operación digital (2010–Hoy)',
-      en: 'Track record across design, web, and digital ops (2010–Present)',
+      es: 'En diseño, web y operación digital (2010–Hoy)',
+      en: 'In design, web, and digital ops (2010–Now)',
     },
   },
   {
     value: { es: '5 países', en: '5 countries' },
     label: {
-      es: 'Clientes y equipos en Argentina, Brasil, Chile, Colombia y Venezuela',
-      en: 'Clients and remote teams in Argentina, Brazil, Chile, Colombia & Venezuela',
+      es: 'Argentina, Brasil, Chile, Colombia y Venezuela',
+      en: 'Argentina, Brazil, Chile, Colombia & Venezuela',
     },
   },
   {
     value: { es: '2020–Hoy', en: '2020–Now' },
     label: {
-      es: 'Operación comercial remota en inglés y CRM en sym.team',
-      en: 'Remote English commercial operations & CRM at sym.team',
+      es: 'Ventas y CRM en remoto en sym.team',
+      en: 'Remote sales & CRM at sym.team',
     },
   },
   {
     value: { es: '2 idiomas', en: '2 languages' },
     label: {
-      es: 'Español nativo · Inglés escrito/técnico (95% diario)',
-      en: 'Native Spanish · Fluent written/technical English',
+      es: 'Español nativo · Inglés escrito fluido',
+      en: 'Native Spanish · Fluent written English',
     },
   },
 ];
@@ -816,27 +816,23 @@ export const EXPERIENCE: ExperienceItem[] = [
     id: 'sym-team',
     period: { es: 'Oct. 2020 – Presente', en: 'Oct 2020 – Present' },
     role: {
-      es: 'Especialista en Ventas Digitales, Copywriting & Operaciones CRM',
-      en: 'Digital Sales, Copywriting & CRM Operations Specialist',
+      es: 'Ventas Digitales, Redacción Comercial & Operaciones CRM',
+      en: 'Digital Sales, Sales Copy & CRM Operations',
     },
     organization: 'sym.team',
     location: { es: 'Colombia · Remoto', en: 'Colombia · Remote' },
     summary: {
-      es: 'Operación comercial diaria en entorno digital internacional con comunicación escrita 95% en inglés, orientada a conversión, retención de cuentas, guiones comerciales y gestión operativa en Infloww CRM.',
-      en: 'Daily remote commercial operations in an international digital environment with 95% written English communication, focused on conversion, account retention, sales scripts, and Infloww CRM workflows.',
+      es: 'Trabajo remoto diario en entorno digital internacional, con comunicación escrita 95% en inglés.',
+      en: 'Daily remote work in an international digital team, with 95% written communication in English.',
     },
     highlights: [
       {
-        es: 'Dominio completo de Infloww CRM para seguimiento operativo, organización de cuentas y flujos comerciales.',
-        en: 'Full command of Infloww CRM for operational tracking, account management, and sales workflows.',
+        es: 'Seguimiento de cuentas, organización operativa y flujos comerciales en CRM.',
+        en: 'Account tracking, daily operations, and sales workflows in CRM.',
       },
       {
-        es: 'Redacción y optimización de guiones de venta y mensajería enfocados en retención y cierre.',
-        en: 'Creation and optimization of sales scripts and chat messaging built for retention and closing.',
-      },
-      {
-        es: 'Trabajo remoto continuo en inglés escrito con equipos distribuidos de alto ritmo.',
-        en: 'Continuous remote collaboration in written English with fast-paced distributed teams.',
+        es: 'Redacción y ajuste de guiones de venta por chat para retención y cierre.',
+        en: 'Writing and refining chat sales scripts for retention and closing.',
       },
     ],
   },
@@ -853,8 +849,8 @@ export const EXPERIENCE: ExperienceItem[] = [
       en: 'Argentina, Venezuela & Chile · Remote',
     },
     summary: {
-      es: 'Dirección y ejecución integral de sistemas gráficos, campañas para redes sociales, sitios web corporativos e identidades de marca para empresas industriales, estudios profesionales, hospitalidad y gastronomía.',
-      en: 'End-to-end visual direction, social media campaigns, corporate websites, and brand identities for industrial firms, legal practices, hospitality, and food businesses.',
+      es: 'Diseño gráfico, identidad visual, campañas para redes y sitios web corporativos para clientes industriales, estudios profesionales y negocios de gastronomía.',
+      en: 'Graphic design, visual identity, social campaigns, and corporate websites for industrial firms, law practices, and food businesses.',
     },
     highlights: [
       {
@@ -862,8 +858,8 @@ export const EXPERIENCE: ExperienceItem[] = [
         en: 'Recent campaigns in Bahía Blanca, Argentina: visual systems and commercial assets for Grupo MATJER (industrial & architectural painting) and Ezequiel Cortés (labor law practice).',
       },
       {
-        es: 'Desarrollo de sitios corporativos y marcas como Sound of Muzak, ION FIT, Hotel Los Bordones, Pina Bistro (Buenos Aires), Cicco Dental Services, Ferrecumaná, Arepas Cochiporki y Empanadinsky (Chile).',
-        en: 'Websites and brand systems for Sound of Muzak, ION FIT, Hotel Los Bordones, Pina Bistro (Buenos Aires), Cicco Dental Services, Ferrecumaná, Arepas Cochiporki, and Empanadinsky (Chile).',
+        es: 'Sitios web y marcas como Sound of Muzak, ION FIT, Hotel Los Bordones, Pina Bistro (Buenos Aires), Cicco Dental Services, Ferrecumaná, Arepas Cochiporki y Empanadinsky (Chile).',
+        en: 'Websites and brands including Sound of Muzak, ION FIT, Hotel Los Bordones, Pina Bistro (Buenos Aires), Cicco Dental Services, Ferrecumaná, Arepas Cochiporki, and Empanadinsky (Chile).',
       },
     ],
   },
@@ -877,17 +873,17 @@ export const EXPERIENCE: ExperienceItem[] = [
     organization: 'TECH4Web',
     location: { es: 'Brasil · Remoto', en: 'Brazil · Remote' },
     summary: {
-      es: 'Desarrollo de sitios web corporativos, tiendas online B2B/B2C y piezas gráficas digitales para asociaciones y fabricantes del mercado brasileño.',
-      en: 'Built corporate websites, B2B/B2C online stores, and digital graphic assets for associations and industrial manufacturers in Brazil.',
+      es: 'Sitios corporativos, tiendas online y piezas gráficas digitales para asociaciones y fabricantes en Brasil.',
+      en: 'Corporate websites, online stores, and digital graphics for associations and manufacturers in Brazil.',
     },
     highlights: [
       {
-        es: 'Arquitectura y desarrollo de plataformas e-commerce y catálogos técnicos (ABGE Brasil, Shopping Aloserralheiro, RIMALE Brasil) verificables en Internet Archive.',
-        en: 'Architected and built e-commerce platforms and technical catalogs (ABGE Brasil, Shopping Aloserralheiro, RIMALE Brasil), verified via Internet Archive.',
+        es: 'Sitios y catálogos online para ABGE Brasil, Shopping Aloserralheiro y RIMALE Brasil (verificables en Internet Archive).',
+        en: 'Sites and online catalogs for ABGE Brasil, Shopping Aloserralheiro, and RIMALE Brasil (available on Internet Archive).',
       },
       {
-        es: 'Estandarización visual y soporte de diseño continuo para cuentas corporativas.',
-        en: 'Visual standardization and ongoing design support for recurring corporate clients.',
+        es: 'Soporte de diseño y mantenimiento visual para cuentas corporativas recurrentes.',
+        en: 'Ongoing design support and visual maintenance for corporate clients.',
       },
     ],
   },
@@ -910,10 +906,10 @@ export const SKILL_GROUPS: { id: string; num: string; title: Localized; items: L
     num: '01',
     title: { es: 'Diseño Gráfico & UI', en: 'Graphic Design & UI' },
     items: [
-      { es: 'Adobe Illustrator y Adobe Photoshop', en: 'Adobe Illustrator & Adobe Photoshop' },
-      { es: 'Figma — interfaces, sistemas y prototipos', en: 'Figma — interfaces, systems & prototypes' },
-      { es: 'Campañas visuales y dirección de redes sociales', en: 'Visual campaigns & social media art direction' },
-      { es: 'Logotipos, identidad visual y piezas comerciales', en: 'Logos, brand identity & commercial collateral' },
+      { es: 'Adobe Illustrator y Photoshop', en: 'Adobe Illustrator & Photoshop' },
+      { es: 'Figma: interfaces, sistemas y prototipos', en: 'Figma: interfaces, systems, and prototypes' },
+      { es: 'Campañas visuales y dirección de redes', en: 'Visual campaigns and social media direction' },
+      { es: 'Logotipos, identidad y piezas comerciales', en: 'Logos, brand identity, and commercial assets' },
     ],
   },
   {
@@ -921,21 +917,21 @@ export const SKILL_GROUPS: { id: string; num: string; title: Localized; items: L
     num: '02',
     title: { es: 'Desarrollo Web & E-Commerce', en: 'Web Development & E-Commerce' },
     items: [
-      { es: 'WordPress, sitios corporativos y tiendas online', en: 'WordPress, corporate sites & online stores' },
-      { es: 'Catálogos B2B y plataformas multi-tienda', en: 'B2B catalogs & multi-vendor platforms' },
-      { es: 'Diseño responsivo (móvil, tablet y escritorio)', en: 'Responsive layouts (mobile, tablet & desktop)' },
-      { es: 'React, Vite, HTML / CSS y optimización visual', en: 'React, Vite, HTML / CSS & conversion-focused UI' },
+      { es: 'WordPress, sitios corporativos y tiendas', en: 'WordPress, corporate sites, and online stores' },
+      { es: 'Catálogos B2B y plataformas multi-tienda', en: 'B2B catalogs and multi-vendor platforms' },
+      { es: 'Diseño responsivo (móvil, tablet y escritorio)', en: 'Responsive layouts (mobile, tablet, desktop)' },
+      { es: 'React, Vite, HTML y CSS', en: 'React, Vite, HTML, and CSS' },
     ],
   },
   {
     id: 'ops',
     num: '03',
-    title: { es: 'CRM, Ventas Digitales & IA', en: 'CRM, Digital Sales & AI' },
+    title: { es: 'CRM, Ventas & IA', en: 'CRM, Sales & AI' },
     items: [
-      { es: 'Infloww CRM — dominio completo', en: 'Infloww CRM — full operational mastery' },
-      { es: 'Copywriting comercial y ventas digitales por chat', en: 'Conversion copywriting & chat-based digital sales' },
-      { es: 'Ingeniería de prompts e integración de IA', en: 'Prompt engineering & AI workflow integration' },
-      { es: 'Automatización y documentación operativa', en: 'Workflow automation & operational documentation' },
+      { es: 'CRM (flujos, cuentas y seguimiento)', en: 'CRM (workflows, accounts, tracking)' },
+      { es: 'Redacción comercial y ventas por chat', en: 'Sales copy and chat-based selling' },
+      { es: 'Prompts y flujos de trabajo con IA', en: 'Prompts and AI-assisted workflows' },
+      { es: 'Automatización y documentación operativa', en: 'Automation and operational documentation' },
     ],
   },
 ];
@@ -991,16 +987,16 @@ export const PROFILE = {
     en: 'WEB DESIGN · BRANDING · DIGITAL OPERATIONS',
   },
   infoTitleLead: {
-    es: 'Diseño web, identidad visual y operaciones digitales',
-    en: 'Web design, visual identity, and digital operations',
+    es: 'Diseño web, marcas y operaciones digitales',
+    en: 'Web design, brands, and digital operations',
   },
   infoTitleItalic: {
-    es: 'con enfoque comercial.',
-    en: 'with a commercial focus.',
+    es: 'desde 2010.',
+    en: 'since 2010.',
   },
   summary: {
-    es: 'Más de una década creando sitios web corporativos, tiendas online e identidades visuales para clientes en Argentina, Brasil, Chile y Venezuela, combinada con operación comercial remota diaria en inglés, copywriting de conversión, Infloww CRM e integración de herramientas de IA.',
-    en: 'Over a decade building corporate websites, e-commerce stores, and brand visual systems for clients across Argentina, Brazil, Chile, and Venezuela — combined with daily remote commercial operations in English, conversion copywriting, Infloww CRM, and AI workflow tools.',
+    es: 'Hago sitios web, tiendas online e identidad visual para clientes en Argentina, Brasil, Chile y Venezuela. Desde 2020 trabajo además en remoto (en inglés) en ventas digitales, atención comercial y gestión diaria en CRM.',
+    en: 'I build websites, online stores, and brand systems for clients across Argentina, Brazil, Chile, and Venezuela. Since 2020 I also work remotely in English on digital sales, client messaging, and daily CRM operations.',
   },
   email: 'gianspinali86@gmail.com',
   phoneDisplay: '+58 412 249 6225',
@@ -1037,8 +1033,8 @@ export const UI = {
       en: 'Have a project or remote role in mind?',
     },
     nextStepBody: {
-      es: 'Disponible para equipos remotos (operaciones digitales, CRM, IA, automatizaciones, diseño o web) y proyectos puntuales de identidad visual, campañas o desarrollo web.',
-      en: 'Available for remote teams (digital operations, CRM, AI, automation, design, or web) and select projects in brand identity, campaigns, or web development.',
+      es: 'Abierto a roles remotos en operaciones digitales, CRM, IA o diseño y web, y a proyectos puntuales de marca, campañas o sitios.',
+      en: 'Open to remote roles in digital operations, CRM, AI, or design and web, plus select brand, campaign, or website projects.',
     },
     nextStepCta: {
       es: 'Ver Info, Trayectoria y Contacto',
@@ -1063,14 +1059,14 @@ export const UI = {
     },
   },
   about: {
-    expEyebrow: { es: '02 / TRAYECTORIA', en: '02 / EXPERIENCE' },
+    expEyebrow: { es: 'TRAYECTORIA', en: 'TRACK RECORD' },
     expTitle: {
-      es: 'Continuidad remota entre diseño, web y operación comercial',
-      en: 'Remote continuity across design, web, and commercial operations',
+      es: 'Trabajo remoto entre diseño, web y ventas',
+      en: 'Remote work across design, web, and sales',
     },
     expSub: {
-      es: 'Más de una década colaborando a distancia con agencias, marcas y equipos en Colombia, Brasil, Argentina, Chile y Venezuela.',
-      en: 'Over a decade collaborating remotely with agencies, founders, and distributed teams across Colombia, Brazil, Argentina, Chile, and Venezuela.',
+      es: 'Desde 2010 con agencias, marcas y equipos en Colombia, Brasil, Argentina, Chile y Venezuela.',
+      en: 'Since 2010 with agencies, brands, and teams across Colombia, Brazil, Argentina, Chile, and Venezuela.',
     },
     education: { es: 'Formación académica', en: 'Education' },
     additionalClients: {
@@ -1079,13 +1075,13 @@ export const UI = {
     },
     languagesTitle: { es: 'Idiomas', en: 'Languages' },
     languagesSub: {
-      es: 'Comunicación comercial diaria en inglés escrito y documentación técnica.',
-      en: 'Daily commercial operations in written English plus technical documentation.',
+      es: '',
+      en: '',
     },
-    contactEyebrow: { es: '04 / CONTACTO & DOSSIER', en: '04 / CONTACT & DOSSIER' },
+    contactEyebrow: { es: 'CONTACTO', en: 'CONTACT' },
     contactSub: {
-      es: 'Disponible para sumarme a equipos remotos (operaciones digitales, CRM, IA, automatizaciones, diseño o web) y para proyectos puntuales de identidad visual, campañas o desarrollo web.',
-      en: 'Available for remote roles (digital operations, CRM, AI, automation, design, or web) and select freelance engagements in brand identity, campaigns, or web development.',
+      es: 'Abierto a roles remotos en operaciones digitales, CRM, IA o diseño y web, y a proyectos puntuales de marca, campañas o sitios.',
+      en: 'Open to remote roles in digital operations, CRM, AI, or design and web, plus select brand, campaign, or website projects.',
     },
     emailLabel: { es: 'Correo electrónico', en: 'Email address' },
     phoneLabel: { es: 'Teléfono / WhatsApp', en: 'Phone / WhatsApp' },
