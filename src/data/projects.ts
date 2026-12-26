@@ -77,7 +77,7 @@ export const PROJECTS: Project[] = [
         en: 'Monthly curation experience with responsive desktop and mobile layouts',
       },
     ],
-    image: '/assets/muzak.png',
+    image: '/assets/muzak-opt.webp',
     imageAlt: {
       es: 'Interfaz web de Sound of Muzak — Archivo musical mensual',
       en: 'Sound of Muzak web interface — Monthly music archive',
@@ -127,14 +127,14 @@ export const PROJECTS: Project[] = [
         en: 'Creative supervision, aesthetic direction, visual innovation & final quality control',
       },
     ],
-    image: '/assets/matjer-v2-1.jpg',
+    image: '/assets/matjer-v3-1.webp',
     imageAlt: {
       es: 'Campaña Grupo MATJER: Recuperamos tu piso sin demolerlo',
       en: 'Grupo MATJER campaign: Industrial floor restoration without demolition',
     },
     galleryImages: [
       {
-        src: '/assets/matjer-v2-1.jpg',
+        src: '/assets/matjer-v3-1.webp',
         alt: {
           es: 'Campaña Grupo MATJER: Recuperamos tu piso sin demolerlo',
           en: 'Grupo MATJER campaign: Industrial floor restoration without demolition',
@@ -145,7 +145,7 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        src: '/assets/matjer-v2-2.jpg',
+        src: '/assets/matjer-v3-2.webp',
         alt: {
           es: 'Campaña Grupo MATJER: Servicio industrial y demarcación airless',
           en: 'Grupo MATJER campaign: Industrial service and airless marking',
@@ -156,7 +156,7 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        src: '/assets/matjer-v2-3.jpg',
+        src: '/assets/matjer-v3-3.webp',
         alt: {
           es: 'Campaña Grupo MATJER: ¿Tenés una obra en marcha?',
           en: 'Grupo MATJER campaign: Do you have a project underway?',
@@ -204,14 +204,14 @@ export const PROJECTS: Project[] = [
         en: 'Creative supervision, visual innovation & pre-publication quality control',
       },
     ],
-    image: '/assets/ezequiel-1.webp',
+    image: '/assets/ezequiel-opt-1.webp',
     imageAlt: {
       es: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
       en: 'Carousel cover for Ezequiel Cortés: Starting a labor claim?',
     },
     galleryImages: [
       {
-        src: '/assets/ezequiel-1.webp',
+        src: '/assets/ezequiel-opt-1.webp',
         alt: {
           es: 'Portada de carrusel para Ezequiel Cortés: ¿Vas a iniciar un reclamo laboral?',
           en: 'Carousel cover for Ezequiel Cortés: Starting a labor claim?',
@@ -222,7 +222,7 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        src: '/assets/ezequiel-2.png',
+        src: '/assets/ezequiel-opt-2.webp',
         alt: {
           es: 'Pieza editorial con retrato de Ezequiel Cortés: Cada caso tiene su camino',
           en: 'Editorial portrait piece for Ezequiel Cortés: Every case has its path',
@@ -233,7 +233,7 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        src: '/assets/ezequiel-3.webp',
+        src: '/assets/ezequiel-opt-3.webp',
         alt: {
           es: 'Publicación de Ezequiel Cortés: Mi consejo, tratar de conciliar',
           en: 'Post for Ezequiel Cortés: My advice, try to mediate',
@@ -281,14 +281,14 @@ export const PROJECTS: Project[] = [
         en: 'Print menu layout and social media brand assets',
       },
     ],
-    image: '/assets/pina-flyer.webp',
+    image: '/assets/pina-flyer-opt.webp',
     imageAlt: {
       es: 'Folleto promocional ilustrado y logotipo de Pina Bistro en Buenos Aires',
       en: 'Illustrated promotional flyer and logo for Pina Bistro in Buenos Aires',
     },
     galleryImages: [
       {
-        src: '/assets/pina-flyer.webp',
+        src: '/assets/pina-flyer-opt.webp',
         alt: {
           es: 'Folleto promocional ilustrado y logotipo de Pina Bistro en Buenos Aires',
           en: 'Illustrated promotional flyer and logo for Pina Bistro in Buenos Aires',
@@ -299,7 +299,7 @@ export const PROJECTS: Project[] = [
         },
       },
       {
-        src: '/assets/pina-logo.jpg',
+        src: '/assets/pina-logo-opt.webp',
         alt: {
           es: 'Logotipo emblema en alta resolución de Pina Bistro',
           en: 'High-resolution badge logo for Pina Bistro',
@@ -502,7 +502,7 @@ export const PROJECTS: Project[] = [
         en: 'Social media identity and promotional templates',
       },
     ],
-    image: '/assets/ferrecumana.png',
+    image: '/assets/ferrecumana-opt.webp',
     imageAlt: {
       es: 'Identidad de marca de Ferrecumaná',
       en: 'Ferrecumaná brand identity',
@@ -540,7 +540,7 @@ export const PROJECTS: Project[] = [
         en: 'Promotional social media visuals and brand graphics',
       },
     ],
-    image: '/assets/cochiporki.jpg',
+    image: '/assets/cochiporki-opt.webp',
     imageAlt: {
       es: 'Identidad de marca de Arepas Cochiporki',
       en: 'Arepas Cochiporki brand identity',
@@ -578,7 +578,7 @@ export const PROJECTS: Project[] = [
         en: 'Negative variants for apparel, events, and social channels',
       },
     ],
-    image: '/assets/germanbartender.png',
+    image: '/assets/germanbartender-opt.webp',
     imageAlt: {
       es: 'Logo de Germán Bartender',
       en: 'Germán Bartender logo',
@@ -654,7 +654,7 @@ export const PROJECTS: Project[] = [
         en: 'Clean iconography and typographic hierarchy system',
       },
     ],
-    image: '/assets/cicco.jpg',
+    image: '/assets/cicco-opt.webp',
     imageAlt: {
       es: 'Piezas de redes sociales de Cicco Dental Service',
       en: 'Cicco Dental Service social media creatives',

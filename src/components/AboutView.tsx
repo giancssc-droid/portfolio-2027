@@ -41,10 +41,10 @@ export function AboutView({ lang, onBackToWork }: AboutViewProps) {
       className="flex-1 overflow-y-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14"
     >
       <div className="max-w-5xl mx-auto">
-        {/* Top Hero 12-col Split: Editorial Profile Left + Contact & Dossier Card Right */}
+        {/* Top Hero 12-col Split: Editorial Profile Left + Contact Card Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-[#DFDDD6] items-start">
           <div className="lg:col-span-7 space-y-6">
-            <p className="font-eyebrow text-[12px] uppercase tracking-[0.06em] text-[#006AFF]">
+            <p className="font-eyebrow text-[12px] uppercase tracking-[0.06em] text-[#0055CC]">
               {t(PROFILE.infoEyebrow, lang)}
             </p>
 
@@ -74,9 +74,9 @@ export function AboutView({ lang, onBackToWork }: AboutViewProps) {
             </div>
           </div>
 
-          {/* Right Elevated Contact & Dossier Card */}
+          {/* Right Elevated Contact Card */}
           <aside className="lg:col-span-5 bg-[#FAF9F6] border border-[#DFDDD6] p-6 sm:p-7 space-y-5">
-            <p className="font-eyebrow text-[12px] uppercase tracking-[0.06em] text-[#006AFF] inline-flex items-center gap-2">
+            <p className="font-eyebrow text-[12px] uppercase tracking-[0.06em] text-[#0055CC] inline-flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#006AFF]" aria-hidden="true" />
               <span>{t(UI.about.contactEyebrow, lang)}</span>
             </p>
@@ -103,7 +103,7 @@ export function AboutView({ lang, onBackToWork }: AboutViewProps) {
                   className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-medium text-[#111110] bg-[#F3F2EE] border border-[#DFDDD6] hover:border-[#111110] transition-colors cursor-pointer"
                 >
                   {copied ? (
-                    <Check className="w-3.5 h-3.5 text-[#006AFF]" aria-hidden="true" />
+                    <Check className="w-3.5 h-3.5 text-[#0055CC]" aria-hidden="true" />
                   ) : (
                     <Copy className="w-3.5 h-3.5 text-[#535049]" aria-hidden="true" />
                   )}
@@ -160,7 +160,7 @@ export function AboutView({ lang, onBackToWork }: AboutViewProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 py-14 border-b border-[#DFDDD6]">
           <div className="lg:col-span-4 lg:sticky lg:top-8 self-start space-y-6">
             <div className="space-y-2.5">
-              <p className="font-eyebrow text-[12px] uppercase tracking-[0.06em] text-[#006AFF]">
+              <p className="font-eyebrow text-[12px] uppercase tracking-[0.06em] text-[#0055CC]">
                 {t(UI.about.expEyebrow, lang)}
               </p>
               <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] leading-[1.2] text-[#111110]">
@@ -177,7 +177,7 @@ export function AboutView({ lang, onBackToWork }: AboutViewProps) {
               </p>
               {EDUCATION.map((edu) => (
                 <div key={edu.institution} className="space-y-0.5">
-                  <p className="font-eyebrow text-[12px] text-[#006AFF] tabular-nums">
+                  <p className="font-eyebrow text-[12px] text-[#0055CC] tabular-nums">
                     {edu.period}
                   </p>
                   <p className="text-[15px] font-semibold text-[#111110]">{t(edu.degree, lang)}</p>
@@ -195,7 +195,7 @@ export function AboutView({ lang, onBackToWork }: AboutViewProps) {
                   className={idx === 0 ? 'pb-8 space-y-3' : 'py-8 space-y-3'}
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="font-eyebrow text-[12px] text-[#006AFF] tabular-nums">
+                    <span className="font-eyebrow text-[12px] text-[#0055CC] tabular-nums">
                       {t(item.period, lang)}
                     </span>
                     <span className="font-eyebrow text-[12px] text-[#535049]">
@@ -219,7 +219,7 @@ export function AboutView({ lang, onBackToWork }: AboutViewProps) {
                   <ul className="space-y-2 pt-1 text-[15px] text-[#33312D]">
                     {item.highlights.map((hl) => (
                       <li key={hl.es} className="flex items-start gap-2.5 leading-[1.5]">
-                        <span className="text-[#006AFF] font-semibold select-none">—</span>
+                        <span className="text-[#0055CC] font-semibold select-none">—</span>
                         <span>{t(hl, lang)}</span>
                       </li>
                     ))}
@@ -244,7 +244,7 @@ export function AboutView({ lang, onBackToWork }: AboutViewProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 py-14 border-b border-[#DFDDD6]">
           {SKILL_GROUPS.map((group) => (
             <div key={group.id} className="space-y-3.5">
-              <p className="font-eyebrow text-[12px] text-[#006AFF] tabular-nums">{group.num}</p>
+              <p className="font-eyebrow text-[12px] text-[#0055CC] tabular-nums">{group.num}</p>
               <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-[#111110]">
                 {t(group.title, lang)}
               </h3>
@@ -281,7 +281,7 @@ export function AboutView({ lang, onBackToWork }: AboutViewProps) {
           <button
             type="button"
             onClick={onBackToWork}
-            className="text-[#111110] hover:text-[#006AFF] transition-colors cursor-pointer"
+            className="text-[#111110] hover:text-[#0055CC] transition-colors cursor-pointer"
           >
             {t(UI.about.backToGallery, lang)}
           </button>

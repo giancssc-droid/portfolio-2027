@@ -82,7 +82,7 @@ export function ProjectModal({
             <div className="px-5 sm:px-7 py-3.5 border-b border-[#DFDDD6] flex items-center justify-between gap-4 shrink-0 bg-[#FAF9F6]">
               <div className="min-w-0">
                 <div className="font-eyebrow flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] uppercase tracking-[0.05em] text-[#535049]">
-                  <span className="font-medium text-[#006AFF] tabular-nums">
+                  <span className="font-medium text-[#0055CC] tabular-nums">
                     {String(currentIndex + 1).padStart(2, '0')} /{' '}
                     {String(projects.length).padStart(2, '0')}
                   </span>
@@ -224,7 +224,7 @@ export function ProjectModal({
                       <ul className="space-y-2 text-[14.5px] text-[#33312D]">
                         {project.deliverables.map((item) => (
                           <li key={item.es} className="flex items-start gap-2.5 leading-[1.45]">
-                            <span className="text-[#006AFF] font-semibold select-none">—</span>
+                            <span className="text-[#0055CC] font-semibold select-none">—</span>
                             <span>{t(item, lang)}</span>
                           </li>
                         ))}
@@ -233,7 +233,7 @@ export function ProjectModal({
 
                     {project.externalUrl ? (
                       <div className="p-4 bg-[#F3F2EE] border border-[#DFDDD6] space-y-2.5">
-                        <div className="flex items-center gap-2 text-[12px] font-medium text-[#006AFF]">
+                        <div className="flex items-center gap-2 text-[12px] font-medium text-[#0055CC]">
                           {project.externalKind === 'archive' ? (
                             <Archive className="w-4 h-4 shrink-0" aria-hidden="true" />
                           ) : (

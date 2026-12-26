@@ -47,7 +47,7 @@ export function IndexView({ projects, lang, onSelect }: IndexViewProps) {
                     <div className="flex items-baseline gap-4 min-w-0">
                       <span
                         className={`font-eyebrow text-[12px] tabular-nums shrink-0 ${
-                          isHighlighted ? 'text-[#006AFF]' : 'text-[#535049]'
+                          isHighlighted ? 'text-[#0055CC]' : 'text-[#535049]'
                         }`}
                       >
                         {String(idx + 1).padStart(2, '0')}
@@ -72,7 +72,7 @@ export function IndexView({ projects, lang, onSelect }: IndexViewProps) {
                       <span>{t(project.location, lang)}</span>
                       <ArrowUpRight
                         className={`w-4 h-4 transition-transform ${
-                          isHighlighted ? 'text-[#006AFF] translate-x-0.5 -translate-y-0.5' : ''
+                          isHighlighted ? 'text-[#0055CC] translate-x-0.5 -translate-y-0.5' : ''
                         }`}
                         aria-hidden="true"
                       />

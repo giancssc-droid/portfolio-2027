@@ -118,12 +118,12 @@ export default function App() {
     <div className="min-h-[100dvh] bg-[#F3F2EE] text-[#111110] flex flex-col md:h-[100dvh] md:overflow-hidden">
       {/* Header */}
       <header className="sticky top-0 z-30 bg-[#F3F2EE]/95 backdrop-blur-xs border-b border-[#DFDDD6] shrink-0">
-        <div className="w-full px-5 sm:px-8 lg:px-10 h-14 flex items-center justify-between gap-4">
+        <div className="w-full px-5 sm:px-8 lg:px-10 h-12 md:h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
             <button
               type="button"
               onClick={handleBackToWork}
-              className="text-[15px] font-semibold tracking-[-0.025em] text-[#111110] hover:text-[#006AFF] transition-colors whitespace-nowrap cursor-pointer"
+              className="text-[15px] font-semibold tracking-[-0.025em] text-[#111110] hover:text-[#0055CC] transition-colors whitespace-nowrap cursor-pointer"
             >
               {PROFILE.name}
             </button>
@@ -153,7 +153,7 @@ export default function App() {
                 >
                   <span>{item.label}</span>
                   {'count' in item ? (
-                    <span className="font-eyebrow text-[11px] tabular-nums text-[#006AFF]">
+                    <span className="font-eyebrow text-[11px] tabular-nums text-[#0055CC]">
                       {String(item.count).padStart(2, '0')}
                     </span>
                   ) : null}
@@ -217,7 +217,7 @@ export default function App() {
         </div>
 
         {/* Mobile sub-nav */}
-        <div className="md:hidden border-t border-[#DFDDD6] px-5 h-11 flex items-center justify-between gap-4 bg-[#F3F2EE]">
+        <div className="md:hidden border-t border-[#DFDDD6] px-5 h-10 flex items-center justify-between gap-4 bg-[#F3F2EE]">
           {(
             [
               { id: 'obra', label: `${t(UI.nav.work, lang)} (${counts.all})` },
@@ -252,7 +252,7 @@ export default function App() {
       <main id="contenido-principal" className="flex-1 flex flex-col min-h-0">
         <Suspense
           fallback={
-            <div className="flex-1 flex items-center justify-center font-eyebrow text-xs text-[#68645C]">
+            <div className="flex-1 min-h-[50dvh] flex items-center justify-center font-eyebrow text-xs text-[#535049]">
               …
             </div>
           }
@@ -297,7 +297,7 @@ export default function App() {
                           <span>{t(UI.filters[id], lang)}</span>
                           <span
                             className={`tabular-nums ${
-                              selected ? 'text-[#006AFF]' : 'text-[#535049]'
+                              selected ? 'text-[#0055CC]' : 'text-[#535049]'
                             }`}
                           >
                             {String(counts[id]).padStart(2, '0')}
@@ -318,7 +318,7 @@ export default function App() {
                 {/* Uniform-Height Horizontal Gallery Row */}
                 <div
                   ref={setTrackRef}
-                  className={`flex-1 flex items-center overflow-x-auto overscroll-x-contain no-scrollbar snap-x snap-mandatory md:snap-none scroll-pl-5 sm:scroll-pl-8 px-5 sm:px-8 lg:px-10 py-5 sm:py-6 gap-6 sm:gap-9 lg:gap-12 select-none ${
+                  className={`flex-1 min-h-[calc(var(--plate-h)+92px)] flex items-center overflow-x-auto overscroll-x-contain no-scrollbar snap-x snap-mandatory md:snap-none scroll-pl-5 sm:scroll-pl-8 px-5 sm:px-8 lg:px-10 py-5 sm:py-6 gap-6 sm:gap-9 lg:gap-12 select-none ${
                     isDragging ? 'md:cursor-grabbing' : 'md:cursor-grab'
                   }`}
                 >
@@ -338,7 +338,7 @@ export default function App() {
                   {/* End-of-row editorial CTA card */}
                   <aside className="snap-center shrink-0 w-[78vw] sm:w-[340px] md:w-[360px] pr-6 sm:pr-10 pl-2 sm:pl-4 flex flex-col justify-center border-l border-[#DFDDD6] self-center gallery-plate-frame">
                     <div className="space-y-4 pl-6">
-                      <p className="font-eyebrow text-[12px] uppercase tracking-[0.06em] text-[#006AFF]">
+                      <p className="font-eyebrow text-[12px] uppercase tracking-[0.06em] text-[#0055CC]">
                         {String(filteredProjects.length + 1).padStart(2, '0')} /{' '}
                         {t(UI.gallery.nextStepEyebrow, lang)}
                       </p>
@@ -388,7 +388,7 @@ export default function App() {
                         disabled={!canPrev}
                         onClick={() => scrollByStep(-1)}
                         aria-label={t(UI.gallery.prev, lang)}
-                        className="inline-flex items-center justify-center w-8 h-8 text-[#111110] hover:text-[#006AFF] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                        className="inline-flex items-center justify-center w-8 h-8 text-[#111110] hover:text-[#0055CC] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" />
                       </button>
@@ -397,7 +397,7 @@ export default function App() {
                         disabled={!canNext}
                         onClick={() => scrollByStep(1)}
                         aria-label={t(UI.gallery.next, lang)}
-                        className="inline-flex items-center justify-center w-8 h-8 text-[#111110] hover:text-[#006AFF] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                        className="inline-flex items-center justify-center w-8 h-8 text-[#111110] hover:text-[#0055CC] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
                       >
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
@@ -418,7 +418,7 @@ export default function App() {
                     <span className="hidden sm:inline">{t(UI.gallery.hint, lang)}</span>
                     <a
                       href={`mailto:${PROFILE.email}`}
-                      className="text-[#111110] hover:text-[#006AFF] transition-colors hidden lg:inline"
+                      className="text-[#111110] hover:text-[#0055CC] transition-colors hidden lg:inline"
                     >
                       {PROFILE.email}
                     </a>
